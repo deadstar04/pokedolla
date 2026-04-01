@@ -1,0 +1,1871 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PokÃ©Dolla â€” Premium PokÃ©mon Cards</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --gold: #FFD700;
+  --gold-dim: #B8960C;
+  --dark: #0A0A0A;
+  --dark2: #111111;
+  --dark3: #1A1A1A;
+  --card-bg: #141414;
+  --text: #F5F5F5;
+  --muted: #888;
+  --red: #E63946;
+}
+html { scroll-behavior: smooth; }
+body {
+  background: var(--dark);
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+* { cursor: none !important; }
+#cursor {
+  width: 12px; height: 12px;
+  background: var(--gold);
+  border-radius: 50%;
+  position: fixed;
+  top: 0; left: 0;
+  pointer-events: none;
+  z-index: 99999;
+  transform: translate(-50%, -50%);
+  transition: width 0.2s, height 0.2s, opacity 0.2s;
+  mix-blend-mode: difference;
+}
+#cursor.big { width: 40px; height: 40px; }
+
+/* â”€â”€â”€ LOADER â”€â”€â”€ */
+#loader {
+  position: fixed; inset: 0;
+  background: var(--dark);
+  z-index: 9998;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2rem;
+  transition: opacity 0.6s ease, visibility 0.6s ease;
+}
+#loader.hidden { opacity: 0; visibility: hidden; }
+.loader-ball {
+  width: 80px; height: 80px;
+  border-radius: 50%;
+  position: relative;
+  animation: loaderBounce 0.8s cubic-bezier(0.36,0.07,0.19,0.97) infinite alternate;
+  overflow: hidden;
+  border: 3px solid rgba(255,215,0,0.3);
+}
+.loader-top {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 50%;
+  background: var(--red);
+}
+.loader-bottom {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 50%;
+  background: #eee;
+}
+.loader-stripe {
+  position: absolute;
+  top: 50%; left: 0; right: 0;
+  height: 6px;
+  background: #222;
+  transform: translateY(-50%);
+  z-index: 2;
+}
+.loader-btn {
+  position: absolute;
+  top: 50%; left: 50%;
+  width: 20px; height: 20px;
+  border-radius: 50%;
+  background: #fff;
+  border: 3px solid #222;
+  transform: translate(-50%, -50%);
+  z-index: 3;
+  animation: loaderBtnPulse 0.8s ease infinite alternate;
+}
+.loader-wordmark {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 2.5rem;
+  letter-spacing: 0.15em;
+  color: var(--gold);
+  opacity: 0;
+  animation: fadeIn 0.5s ease forwards 0.4s;
+}
+.loader-wordmark span { color: var(--text); }
+@keyframes loaderBounce {
+  from { transform: translateY(0) rotate(0deg); }
+  to { transform: translateY(-20px) rotate(180deg); }
+}
+@keyframes loaderBtnPulse {
+  from { box-shadow: 0 0 0 0 rgba(255,215,0,0.6); }
+  to { box-shadow: 0 0 0 8px rgba(255,215,0,0); }
+}
+@keyframes fadeIn { to { opacity: 1; } }
+
+/* â”€â”€â”€ NAV â”€â”€â”€ */
+nav {
+  position: fixed; top: 0; width: 100%; z-index: 500;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 1.2rem 3rem;
+  background: rgba(10,10,10,0);
+  backdrop-filter: blur(0px);
+  border-bottom: 0.5px solid rgba(255,215,0,0);
+  transition: background 0.4s, backdrop-filter 0.4s, border-color 0.4s, padding 0.4s;
+}
+nav.scrolled {
+  background: rgba(10,10,10,0.92);
+  backdrop-filter: blur(16px);
+  border-bottom-color: rgba(255,215,0,0.15);
+  padding: 0.9rem 3rem;
+}
+.nav-logo {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 2rem;
+  letter-spacing: 0.08em;
+  color: var(--gold);
+  text-decoration: none;
+}
+.nav-logo span { color: var(--text); }
+nav ul { list-style: none; display: flex; gap: 2.5rem; }
+nav ul a {
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 0.85rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  transition: color 0.2s;
+}
+nav ul a:hover { color: var(--gold); }
+.nav-ig {
+  display: flex; align-items: center; gap: 0.5rem;
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 0.85rem;
+  letter-spacing: 0.08em;
+  transition: color 0.2s;
+}
+.nav-ig:hover { color: var(--gold); }
+.ig-icon {
+  width: 18px; height: 18px;
+  border: 1.5px solid currentColor;
+  border-radius: 5px;
+  display: flex; align-items: center; justify-content: center;
+  position: relative;
+}
+.ig-icon::after {
+  content: '';
+  width: 7px; height: 7px;
+  border: 1.5px solid currentColor;
+  border-radius: 50%;
+}
+
+/* â”€â”€â”€ HERO â”€â”€â”€ */
+.hero {
+  min-height: 100vh;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  text-align: center;
+  padding: 8rem 2rem 4rem;
+  position: relative;
+  overflow: hidden;
+}
+.hero-bg {
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse 60% 50% at 50% 60%, rgba(255,215,0,0.07) 0%, transparent 70%),
+    repeating-linear-gradient(0deg, transparent, transparent 39px, rgba(255,215,0,0.025) 39px, rgba(255,215,0,0.025) 40px),
+    repeating-linear-gradient(90deg, transparent, transparent 39px, rgba(255,215,0,0.025) 39px, rgba(255,215,0,0.025) 40px);
+}
+#particles { position: absolute; inset: 0; pointer-events: none; }
+.particle {
+  position: absolute;
+  width: 3px; height: 3px;
+  border-radius: 50%;
+  background: var(--gold);
+  opacity: 0;
+  animation: particleFloat var(--dur) ease-in infinite var(--delay);
+}
+@keyframes particleFloat {
+  0% { opacity: 0; transform: translateY(0) scale(1); }
+  20% { opacity: 0.8; }
+  80% { opacity: 0.4; }
+  100% { opacity: 0; transform: translateY(-120px) scale(0.3); }
+}
+.hero-eyebrow {
+  font-size: 0.75rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 1.5rem;
+  opacity: 0;
+  animation: fadeUp 0.6s ease forwards 0.3s;
+}
+.hero-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(5rem, 15vw, 13rem);
+  line-height: 0.9;
+  letter-spacing: 0.02em;
+  color: var(--text);
+  margin-bottom: 0.3rem;
+  opacity: 0;
+  animation: fadeUp 0.7s ease forwards 0.45s;
+}
+.hero-title .gold { color: var(--gold); }
+.hero-sub {
+  font-size: clamp(1rem, 2vw, 1.25rem);
+  color: var(--muted);
+  font-weight: 300;
+  letter-spacing: 0.05em;
+  margin-top: 1.5rem;
+  margin-bottom: 2.5rem;
+  opacity: 0;
+  animation: fadeUp 0.7s ease forwards 0.6s;
+}
+.hero-cta {
+  display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center;
+  opacity: 0;
+  animation: fadeUp 0.7s ease forwards 0.75s;
+}
+.btn-primary {
+  background: var(--gold);
+  color: #000;
+  padding: 0.85rem 2.2rem;
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 600;
+  font-size: 0.85rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border: none;
+  transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+  display: inline-block;
+}
+.btn-primary:hover { background: #ffe033; transform: translateY(-2px); box-shadow: 0 8px 24px rgba(255,215,0,0.3); }
+.btn-outline {
+  background: transparent;
+  color: var(--text);
+  padding: 0.85rem 2.2rem;
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 500;
+  font-size: 0.85rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border: 1px solid rgba(255,255,255,0.2);
+  transition: border-color 0.2s, transform 0.15s, color 0.2s;
+  display: inline-block;
+}
+.btn-outline:hover { border-color: var(--gold); color: var(--gold); transform: translateY(-2px); }
+.hero-scroll {
+  position: absolute; bottom: 2.5rem; left: 50%; transform: translateX(-50%);
+  display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
+  color: var(--muted);
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  opacity: 0;
+  animation: fadeUp 0.7s ease forwards 1.2s;
+}
+.scroll-line {
+  width: 1px; height: 40px;
+  background: linear-gradient(to bottom, var(--gold), transparent);
+  animation: scrollPulse 1.8s ease-in-out infinite;
+}
+/* PokÃ©ball decorations */
+.pokeball {
+  width: 300px; height: 300px;
+  position: absolute;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255,215,0,0.07);
+  pointer-events: none;
+}
+.pokeball::before {
+  content: '';
+  position: absolute;
+  top: 50%; left: 0; right: 0;
+  height: 1px;
+  background: rgba(255,215,0,0.07);
+  transform: translateY(-50%);
+}
+.pokeball::after {
+  content: '';
+  position: absolute;
+  top: 50%; left: 50%;
+  width: 30px; height: 30px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255,215,0,0.1);
+  transform: translate(-50%, -50%);
+}
+.spin-slow { animation: spin 20s linear infinite; }
+
+/* â”€â”€â”€ TICKER â”€â”€â”€ */
+.ticker {
+  background: var(--gold);
+  padding: 0.65rem 0;
+  overflow: hidden;
+  white-space: nowrap;
+}
+.ticker-inner {
+  display: inline-block;
+  animation: ticker 25s linear infinite;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1rem;
+  letter-spacing: 0.15em;
+  color: #000;
+}
+
+/* â”€â”€â”€ SECTIONS â”€â”€â”€ */
+section { padding: 7rem 3rem; max-width: 1300px; margin: 0 auto; }
+.section-label {
+  font-size: 0.7rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 0.75rem;
+}
+.section-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(2.5rem, 5vw, 4.5rem);
+  line-height: 1;
+  margin-bottom: 1rem;
+}
+.section-desc {
+  color: var(--muted);
+  font-weight: 300;
+  max-width: 480px;
+  margin-bottom: 2.5rem;
+  line-height: 1.8;
+}
+
+/* â”€â”€â”€ FILTER PILLS â”€â”€â”€ */
+.filter-bar {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin-bottom: 2.5rem;
+}
+.filter-pill {
+  padding: 0.45rem 1.2rem;
+  border: 0.5px solid rgba(255,255,255,0.15);
+  background: transparent;
+  color: var(--muted);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.78rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer !important;
+  transition: all 0.2s;
+}
+.filter-pill:hover { border-color: var(--gold); color: var(--gold); }
+.filter-pill.active {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: #000;
+  font-weight: 600;
+}
+
+/* â”€â”€â”€ CARDS â”€â”€â”€ */
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+  gap: 1.5rem;
+}
+.card {
+  background: var(--card-bg);
+  border: 0.5px solid rgba(255,215,0,0.12);
+  position: relative;
+  overflow: hidden;
+  border-radius: 4px;
+  transform-style: preserve-3d;
+  transition: border-color 0.3s, box-shadow 0.3s;
+  will-change: transform;
+}
+.card[data-hidden="true"] { display: none; }
+.card-badge {
+  position: absolute; top: 1rem; left: 1rem;
+  background: var(--gold);
+  color: #000;
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 0.22rem 0.6rem;
+  z-index: 5;
+  border-radius: 2px;
+}
+.card-badge.rare { background: var(--red); color: #fff; }
+.card-badge.sold { background: #555; color: #ccc; }
+
+/* Card artwork area */
+.card-img {
+  width: 100%;
+  aspect-ratio: 4/3;
+  background: var(--dark3);
+  display: flex; align-items: center; justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+.card-img::after {
+  content: '';
+  position: absolute; inset: 0;
+  background: linear-gradient(to top, rgba(0,0,0,0.7) 0%, transparent 55%);
+  z-index: 1;
+}
+.card-img img {
+  width: 90%; height: 90%;
+  object-fit: contain;
+  filter: drop-shadow(0 8px 24px rgba(0,0,0,0.6));
+  position: relative; z-index: 0;
+  transition: transform 0.4s ease;
+}
+.card:hover .card-img img { transform: scale(1.06) translateY(-4px); }
+.card-energy {
+  position: absolute; top: 0; left: 0; right: 0;
+  height: 4px;
+  z-index: 6;
+}
+/* Holographic layers */
+.holo-layer {
+  position: absolute; inset: 0;
+  opacity: 0;
+  mix-blend-mode: color-dodge;
+  z-index: 4;
+  pointer-events: none;
+  border-radius: 4px;
+  transition: opacity 0.3s;
+}
+.shine-layer {
+  position: absolute; inset: 0;
+  opacity: 0;
+  z-index: 3;
+  pointer-events: none;
+  border-radius: 4px;
+  transition: opacity 0.3s;
+  background: radial-gradient(circle at 50% 50%, rgba(255,255,255,0.15) 0%, transparent 60%);
+}
+.card-body {
+  padding: 1.2rem;
+  position: relative; z-index: 2;
+}
+.card-set {
+  font-size: 0.68rem;
+  color: var(--gold-dim);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-bottom: 0.25rem;
+}
+.card-name {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.6rem;
+  letter-spacing: 0.05em;
+  margin-bottom: 0.15rem;
+}
+.card-grade { font-size: 0.78rem; color: var(--muted); margin-bottom: 0.8rem; }
+.card-footer {
+  display: flex; align-items: center; justify-content: space-between;
+  padding-top: 0.9rem;
+  border-top: 0.5px solid rgba(255,255,255,0.07);
+}
+.card-price {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 2rem;
+  color: var(--gold);
+  letter-spacing: 0.05em;
+}
+.card-price.sold-price { color: var(--muted); font-size: 1.4rem; }
+.card-cta {
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--gold);
+  text-decoration: none;
+  transition: opacity 0.2s;
+}
+.card-cta:hover { opacity: 0.7; }
+
+/* Sold overlay */
+.sold-overlay {
+  position: absolute; inset: 0;
+  background: rgba(0,0,0,0.65);
+  display: flex; align-items: center; justify-content: center;
+  z-index: 10;
+  border-radius: 4px;
+}
+.sold-stamp {
+  border: 3px solid rgba(255,255,255,0.4);
+  color: rgba(255,255,255,0.4);
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 2.5rem;
+  letter-spacing: 0.2em;
+  padding: 0.3rem 1.5rem;
+  transform: rotate(-15deg);
+}
+
+/* â”€â”€â”€ ABOUT â”€â”€â”€ */
+.about-wrap {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6rem;
+  align-items: center;
+}
+.about-visual {
+  aspect-ratio: 1;
+  background: var(--dark3);
+  border: 0.5px solid rgba(255,215,0,0.1);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 8rem;
+  position: relative;
+  border-radius: 4px;
+  overflow: hidden;
+}
+.about-visual::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: radial-gradient(circle at center, rgba(255,215,0,0.06) 0%, transparent 70%);
+}
+.about-visual-img {
+  width: 70%; object-fit: contain;
+  filter: drop-shadow(0 0 40px rgba(255,215,0,0.25));
+  animation: floatPulse 4s ease-in-out infinite;
+}
+.about-stat { display: flex; flex-direction: column; gap: 0rem; margin-top: 2.5rem; }
+.stat-item {
+  display: flex; align-items: flex-end; gap: 0.75rem;
+  padding: 1.25rem 0;
+  border-bottom: 0.5px solid rgba(255,255,255,0.07);
+}
+.stat-num {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 3.5rem;
+  color: var(--gold);
+  line-height: 1;
+}
+.stat-label {
+  font-size: 0.78rem;
+  color: var(--muted);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding-bottom: 0.4rem;
+}
+
+/* â”€â”€â”€ INSTAGRAM â”€â”€â”€ */
+.ig-section {
+  text-align: center;
+  padding: 6rem 3rem;
+  background: var(--dark2);
+  border-top: 0.5px solid rgba(255,215,0,0.08);
+  border-bottom: 0.5px solid rgba(255,215,0,0.08);
+}
+.ig-handle {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 3rem;
+  color: var(--gold);
+  letter-spacing: 0.08em;
+  display: block;
+  margin-bottom: 2.5rem;
+  text-decoration: none;
+  transition: opacity 0.2s;
+}
+.ig-handle:hover { opacity: 0.7; }
+.ig-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.75rem;
+  max-width: 900px;
+  margin: 0 auto 2.5rem;
+}
+.ig-post {
+  aspect-ratio: 1;
+  background: var(--dark3);
+  display: flex; align-items: center; justify-content: center;
+  border: 0.5px solid rgba(255,215,0,0.08);
+  transition: border-color 0.2s, transform 0.2s;
+  position: relative;
+  overflow: hidden;
+  border-radius: 2px;
+}
+.ig-post:hover { border-color: var(--gold); transform: scale(1.03); }
+.ig-post img {
+  width: 75%; height: 75%;
+  object-fit: contain;
+  filter: drop-shadow(0 4px 12px rgba(0,0,0,0.5));
+  transition: transform 0.3s;
+}
+.ig-post:hover img { transform: scale(1.1); }
+.ig-overlay {
+  position: absolute; inset: 0;
+  background: rgba(0,0,0,0.55);
+  display: flex; align-items: center; justify-content: center;
+  opacity: 0;
+  transition: opacity 0.2s;
+  font-size: 0.72rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+.ig-post:hover .ig-overlay { opacity: 1; }
+
+/* â”€â”€â”€ CONTACT â”€â”€â”€ */
+.contact-wrap {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6rem;
+  align-items: start;
+}
+.contact-form { display: flex; flex-direction: column; gap: 1.25rem; }
+.form-field { display: flex; flex-direction: column; gap: 0.4rem; }
+.form-field label {
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.form-field input,
+.form-field textarea,
+.form-field select {
+  background: var(--dark3);
+  border: 0.5px solid rgba(255,255,255,0.08);
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.95rem;
+  padding: 0.85rem 1rem;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  width: 100%;
+  cursor: text !important;
+  appearance: none;
+  border-radius: 2px;
+}
+.form-field select { cursor: pointer !important; }
+.form-field input:focus,
+.form-field textarea:focus,
+.form-field select:focus {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px rgba(255,215,0,0.08);
+}
+.form-field textarea { resize: vertical; min-height: 120px; }
+.form-submit {
+  background: var(--gold);
+  color: #000;
+  border: none;
+  padding: 1rem;
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 600;
+  font-size: 0.85rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  cursor: pointer !important;
+  transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+  margin-top: 0.5rem;
+  border-radius: 2px;
+}
+.form-submit:hover { background: #ffe033; transform: translateY(-2px); box-shadow: 0 8px 24px rgba(255,215,0,0.25); }
+.contact-info { padding-top: 1rem; }
+.contact-item {
+  padding: 1.5rem 0;
+  border-bottom: 0.5px solid rgba(255,255,255,0.07);
+}
+.contact-item-label {
+  font-size: 0.68rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 0.35rem;
+}
+.contact-item-val { font-size: 1.05rem; color: var(--text); }
+.contact-item-val a { color: var(--text); text-decoration: none; transition: color 0.2s; }
+.contact-item-val a:hover { color: var(--gold); }
+
+/* â”€â”€â”€ FOOTER â”€â”€â”€ */
+footer {
+  background: var(--dark2);
+  border-top: 0.5px solid rgba(255,215,0,0.1);
+  padding: 2.5rem 3rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+.footer-logo { font-family: 'Bebas Neue', sans-serif; font-size: 1.8rem; letter-spacing: 0.08em; color: var(--gold); }
+.footer-logo span { color: var(--muted); }
+footer p { font-size: 0.78rem; color: var(--muted); }
+footer a { color: var(--muted); text-decoration: none; font-size: 0.78rem; transition: color 0.2s; }
+footer a:hover { color: var(--gold); }
+
+/* â”€â”€â”€ SCROLL REVEAL â”€â”€â”€ */
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+.reveal-delay-1 { transition-delay: 0.1s; }
+.reveal-delay-2 { transition-delay: 0.2s; }
+.reveal-delay-3 { transition-delay: 0.3s; }
+.reveal-delay-4 { transition-delay: 0.4s; }
+
+/* â”€â”€â”€ ANIMATIONS â”€â”€â”€ */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes ticker {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+@keyframes scrollPulse {
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 1; }
+}
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+@keyframes floatPulse {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+
+/* â”€â”€â”€ SEALED PRODUCTS â”€â”€â”€ */
+.sealed-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: 1.5rem;
+}
+.sealed-card {
+  background: var(--card-bg);
+  border: 0.5px solid rgba(255,215,0,0.12);
+  border-radius: 4px;
+  display: flex;
+  flex-direction: row;
+  overflow: hidden;
+  position: relative;
+  transition: border-color 0.3s, box-shadow 0.3s, transform 0.3s;
+}
+.sealed-card:hover {
+  border-color: rgba(255,215,0,0.5);
+  box-shadow: 0 8px 40px rgba(0,0,0,0.5), 0 0 20px rgba(255,215,0,0.08);
+  transform: translateY(-3px);
+}
+.sealed-card-img {
+  width: 130px;
+  min-height: 180px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+.sealed-card-img img {
+  width: 95%;
+  height: 95%;
+  object-fit: contain;
+  position: relative; z-index: 1;
+  filter: drop-shadow(0 4px 16px rgba(0,0,0,0.7));
+  transition: transform 0.4s ease;
+}
+.sealed-card:hover .sealed-card-img img {
+  transform: scale(1.08);
+}
+.sealed-card-body {
+  flex: 1;
+  padding: 1.25rem 1.25rem 1.25rem 0.75rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border-left: 0.5px solid rgba(255,215,0,0.07);
+}
+.sealed-badge {
+  display: inline-block;
+  background: rgba(0,180,120,0.15);
+  border: 0.5px solid rgba(0,200,130,0.4);
+  color: #00c882;
+  font-size: 0.6rem;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  padding: 0.18rem 0.55rem;
+  border-radius: 2px;
+  margin-bottom: 0.6rem;
+  width: fit-content;
+}
+.sealed-set {
+  font-size: 0.68rem;
+  color: var(--gold-dim);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 0.2rem;
+}
+.sealed-name {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.4rem;
+  letter-spacing: 0.04em;
+  line-height: 1.1;
+  margin-bottom: 0.5rem;
+}
+.sealed-contents {
+  font-size: 0.72rem;
+  color: var(--muted);
+  margin-bottom: 0.9rem;
+  line-height: 1.5;
+}
+.sealed-contents span {
+  display: inline-block;
+  background: rgba(255,215,0,0.07);
+  border: 0.5px solid rgba(255,215,0,0.15);
+  color: var(--gold);
+  font-size: 0.65rem;
+  letter-spacing: 0.08em;
+  padding: 0.15rem 0.5rem;
+  border-radius: 2px;
+  margin-right: 0.3rem;
+  margin-bottom: 0.3rem;
+}
+.sealed-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 0.8rem;
+  border-top: 0.5px solid rgba(255,255,255,0.07);
+}
+.sealed-price {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.8rem;
+  color: var(--gold);
+  letter-spacing: 0.05em;
+}
+.sealed-cta {
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--gold);
+  text-decoration: none;
+  transition: opacity 0.2s;
+}
+.sealed-cta:hover { opacity: 0.7; }
+/* Accent stripe on left edge */
+.sealed-hadow(0 8px 24px rgba(0,0,0,0.6))px rgba9rem;
+  lett  gap: 1.5rem;
+}
+.card {
+  background: var(1lex-se-round:
+    radial-gradient(ellipse 60% 50% at 50% 60%, rgba(255,215,0,0.07) 0%, transparent 70%),
+    repeating-linear-gradient(0deg, transparent, tr: 1.8rem;s0.7rgba(0,0,0,0.6))px rgba9rem;
+ 6
+  coplaydial-g,0,0.07) 0% just%; object-fit: contain;
+  filter: drop-shadow(0 0 40px rgba(0%, transparent 70%);
+nsition-delay(255,215,0,0.25));
+  animati0.025) 4at 3;
+  letter-spacingin-right4e;
+}
+.about-stat { displndex: 2;
+}
+.card-set {
+  font- 40px; height: 40px; }
+
+/* â”€â”€0n: column;
+  justify-ct%; objectex; flex-direction: column; gRESPnslIVEateX(0); }
+  tome5)) ( solid rgba768ion:t-fi,0);
+  transition: 
+  posit);
+   uppercas2em;
+  text-trans    margin-bottom: 0.4n: 
+  posit);
+   solid rgba, field { displayion: column; gap: 0.4rem; }rm-fiel3osit);
+   dark3);
+ ius: 4px;
+  display: flex;
+  fl2t: cent);
+  family: orm-field textarea,
+.form {
+  font-family: 'kgrou</#1A1A1A</ogleapi0.07>
+
+<div id="transf"></div>
+
+<!-- justify-content: center;
+  -->
+<div id="”€â”€â">
+  <div class="”€â”€âden;
+">
+    <div class="”€â”€âdrad"></div>
+    <div class="”€â”€âd0deg, "></div>
+    <div class="”€â”€âd, tran"></div>
+    <div class="”€â”€âd0tn"></div>
+  </div>
+  <div class="”€â”€âdloaderBt"tyle>
+<
+  p>*, *:</#  p></div>
+</div>
+
+<!-- justify-cond: rgba(10,10-->
+< uppid="m scm;
+v">
+  <ax; marg#" class="ter-spac"tyle>
+<
+  p>*, *:</#  p></a>
+  <ul>
+    <li><ax; marg#shad">Sm: les</a></li>
+    <li><ax; marg#sumn;
+">Sumn;
+</a></li>
+    <li><ax; marg#solid">Aolid</a></li>
+    <li><ax; marg#ield { ">Celd { </a></li>
+  </ul>
+  <ax; margin: 0; p 0 ta  amot {
+rm: d, *:" t0.0?fam_blank" class="ter-ig">
+    <
+  paclass=" displa"></#  p>
+    @rm: d, *:
+  </a>
+</ter>
+
+<!-- justify-coem;
+  position:-->
+<div class="-mut">
+  <div class=", trans"></div>
+  <canv;
+ id="city: 0;
+"></canv;
+>
+  <div class="tent: '';wrap;
+}
+." #1A1A=" rgba(- 95%;radi1imgx; flex- fo;"></div>
+  <div class="tent: '';wrap;
+}
+." #1A1A="-line-1255,20deg, t20%;id rgb2255,265rem;
+2255,2x-end; gaield textar: trr,0,"></div>
+  <p class=", traards 0."tye, *::after { box-siz Â·nsfo Diego</p>
+  <h1 class=", traight:"tyle>
+<
+  p class="em;
+">*, *:</#  p></h1>
+  <p class=", trasub">Rd: vf â”s. Ry-1 value. Bu: 1}
+/*ea,
+var(ors.</p>
+  <div class=", tra  r">
+    <ax; marg#shad" class=" padding: 0">Shad Now</a>
+    <ax; margin: 0; p 0 ta  amot {
+rm: d, *:" t0.0?fam_blank" class="eX(-50%);
+ ">F, *
+ 6@rm: d, *:</a>
+  </div>
+  <div class="-muted);
+  ">
+    <div class="rations */
+"></div>
+    ration
+  </div>
+</div>
+
+<!-- justify-coker 25s linear in-->
+<div class="
+  fro">
+  <div class="
+}
+
+/* â”€â”">
+    âœ¦ CHARIZARD &nbsp;&nbsp; âœ¦ PIKACHU &nbsp;&nbsp; âœ¦ BLASTOISE &nbsp;&nbsp; âœ¦ MEWTWO &nbsp;&nbsp; âœ¦ VENUSAUR &nbsp;&nbsp; âœ¦ LUGIA &nbsp;&nbsp; âœ¦ RAYQUAZA &nbsp;&nbsp; âœ¦ UMBREON &nbsp;&nbsp; âœ¦ GENGAR &nbsp;&nbsp; âœ¦ EEVEE &nbsp;&nbsp; âœ¦ CHARIZARD &nbsp;&nbsp; âœ¦ PIKACHU &nbsp;&nbsp; âœ¦ BLASTOISE &nbsp;&nbsp; âœ¦ MEWTWO &nbsp;&nbsp; âœ¦ VENUSAUR &nbsp;&nbsp; âœ¦ LUGIA &nbsp;&nbsp; âœ¦ RAYQUAZA &nbsp;&nbsp; âœ¦ UMBREON &nbsp;&nbsp; âœ¦ GENGAR &nbsp;&nbsp; âœ¦ EEVEE &nbsp;&nbsp;
+  </div>
+</div>
+
+<!-- justify-coSHOPs linear in-->
+<  marginid="shad">
+  <p class="eue', sans-ser: tran">Cnter;
+ Inightory</p>
+  <h2 class="eue', saight: elay-1 €â”€â”€ ANIMAT">F  furedox-sizinh2>
+  <p class="eue', sa flexelay-1 €â”€â”€ ANIMA2">Etrry ve;
+ is  trhghtic did and 
+  bod. DMplayI0 ta  am”€ *purche;
+}befowe mfy- fast.</p>
+
+  <div class="background:elay-1 €â”€â”€ ANIMA3">
+    <bueg,n class="backgro0.78r-colum" 
+  lebackgr="n;
+">All</bueg,n>
+    <bueg,n class="backgro0.78" 
+  lebackgr="nd: ">Rd: </bueg,n>
+    <bueg,n class="backgro0.78" 
+  lebackgr="shin">tion</bueg,n>
+    <bueg,n class="backgro0.78" 
+  lebackgr="
+  bod">G  bod</bueg,n>
+    <ax; marg#sumn;
+" class="backgro0.78" #1A1A="t  gap: 1.5rem;
+xt-tr">â†’ Sumn;
+ Produ{ </a>
+  </div>
+
+  <div class="15,0,0.12)">
+
+    <!-- Charize;
+ -->
+    <div class="ve;
+ shineve;
+" 
+  lec digory="nd: ">
+      <div class="ve;
+blend-m" #1A1A="px 24px rgba(0,0,0,0.6));
+  ition: verflow,x so6b35);"></div>
+      <
+  paclass="orm: uppercnd: ">Rd: </#  p>
+      <div class="-hine-laye"></div>
+      <div class="rle at 50% "></div>
+      <div class="pace-bet" #1A1A="px 24px rgba(0,0,0,0.6));
+  16tion: v1a0a05;
+}
+.#2d1208eat(a);">
+        <een;srcrgin: 0; praw.githubusert: contot {
+yleeAPI/# rites/master/# rites/rm: { b/orhgr/offic));
+erflow:/6.pnt" alfamCharize;
+"â”€â”i//folazy">
+      </div>
+      <div class="pace-0.07">
+        <p class="pace-sark3Be;
+}Set Â·n1999</p>
+        <h3 class="pace-;
+  ">Charize;
+ tion</h3>
+        <p class="pace-
+  bo"tySA 9 Â·nN; maMint</p>
+        <div class="pace-family">
+          <
+  paclass="orm:   tex">$1marg</#  p>
+          <ax; margin: 0; p 0 ta  amot {
+rm: d, *:" t0.0?fam_blank" class="ntent: c">*M”€ *Buy â†’</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Pikachu -->
+    <div class="ve;
+ shineve;
+" 
+  lec digory="shin">
+      <div class="ve;
+blend-m" #1A1A="px 24px rgba(0,0,0,0.6));
+  ition: v-behav,x solid );"></div>
+      <
+  paclass="orm: upper">tion</#  p>
+      <div class="-hine-laye"></div>
+      <div class="rle at 50% "></div>
+      <div class="pace-bet" #1A1A="px 24px rgba(0,0,0,0.6));
+  16tion: v1a1505;
+}
+.#2d2408eat(a);">
+        <een;srcrgin: 0; praw.githubusert: contot {
+yleeAPI/# rites/master/# rites/rm: { b/orhgr/offic));
+erflow:/25.pnt" alfamPikachu"â”€â”i//folazy">
+      </div>
+      <div class="pace-0.07">
+        <p class="pace-sark3Ju: le}Set Â·n1999</p>
+        <h3 class="pace-;
+  ">Pikachu tion</h3>
+        <p class="pace-
+  bo"tySA 8 Â·nN; maMint</p>
+        <div class="pace-family">
+          <
+  paclass="orm:   tex">$34g</#  p>
+          <ax; margin: 0; p 0 ta  amot {
+rm: d, *:" t0.0?fam_blank" class="ntent: c">*M”€ *Buy â†’</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Blastoi;
+}-->
+    <div class="ve;
+ shineve;
+" 
+  lec digory="nd: ">
+      <div class="ve;
+blend-m" #1A1A="px 24px rgba(0,0,0,0.6));
+  ition: v1565Cv,x 42a5f5);"></div>
+      <
+  paclass="orm: uppercnd: ">Rd: </#  p>
+      <div class="-hine-laye"></div>
+      <div class="rle at 50% "></div>
+      <div class="pace-bet" #1A1A="px 24px rgba(0,0,0,0.6));
+  16tion: v050d1a;
+}
+.#081628eat(a);">
+        <een;srcrgin: 0; praw.githubusert: contot {
+yleeAPI/# rites/master/# rites/rm: { b/orhgr/offic));
+erflow:/9.pnt" alfamBlastoi;
+"â”€â”i//folazy">
+      </div>
+      <div class="pace-0.07">
+        <p class="pace-sark3Be;
+}Set Â·n1999</p>
+        <h3 class="pace-;
+  ">Blastoi;
+}tion</h3>
+        <p class="pace-
+  bo"tySA 9 Â·nN; maMint</p>
+        <div class="pace-family">
+          <
+  paclass="orm:   tex">$68g</#  p>
+          <ax; margin: 0; p 0 ta  amot {
+rm: d, *:" t0.0?fam_blank" class="ntent: c">*M”€ *Buy â†’</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Venusaur}-->
+    <div class="ve;
+ shineve;
+" 
+  lec digory="
+  bod">
+      <div class="ve;
+blend-m" #1A1A="px 24px rgba(0,0,0,0.6));
+  ition: v2E7D32: v66bb6a);"></div>
+      <
+  paclass="orm: upper">G  bod</#  p>
+      <div class="-hine-laye"></div>
+      <div class="rle at 50% "></div>
+      <div class="pace-bet" #1A1A="px 24px rgba(0,0,0,0.6));
+  16tion: v051a07;
+}
+.#082810eat(a);">
+        <een;srcrgin: 0; praw.githubusert: contot {
+yleeAPI/# rites/master/# rites/rm: { b/orhgr/offic));
+erflow:/3.pnt" alfamVenusaur"â”€â”i//folazy">
+      </div>
+      <div class="pace-0.07">
+        <p class="pace-sark3Be;
+}Set Â·n1999</p>
+        <h3 class="pace-;
+  ">Venusaur}tion</h3>
+        <p class="pace-
+  bo"tySA 8 Â·nN; maMint</p>
+        <div class="pace-family">
+          <
+  paclass="orm:   tex">$42g</#  p>
+          <ax; margin: 0; p 0 ta  amot {
+rm: d, *:" t0.0?fam_blank" class="ntent: c">*M”€ *Buy â†’</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Umbre,n befoSOLD}-->
+    <div class="ve;
+" 
+  lec digory="nd: ">
+      <div class="ve;
+blend-m" #1A1A="px 24px rgba(0,0,0,0.6));
+  ition: v1a0533: v6a0dad);"></div>
+      <
+  paclass="orm: uppercsm;
+">r-ra</#  p>
+      <div class="pace-bet" #1A1A="px 24px rgba(0,0,0,0.6));
+  16tion: v0a0514;
+}
+.#140a22eat(a);">
+        <een;srcrgin: 0; praw.githubusert: contot {
+yleeAPI/# rites/master/# rites/rm: { b/orhgr/offic));
+erflow:/197.pnt" alfamUmbre,n"â”€â”i//folazy">
+      </div>
+      <div class="pace-0.07">
+        <p class="pace-sark3Neo Discotrry Â·narg1</p>
+        <h3 class="pace-;
+  ">Umbre,n tion</h3>
+        <p class="pace-
+  bo"tySA 9 Â·nN; maMint</p>
+        <div class="pace-family">
+          <
+  paclass="orm:   tex on: none;
+">rOLD</#  p>
+          <ax; margin: 0; p 0 ta  amot {
+rm: d, *:" t0.0?fam_blank" class="ntent: c" #1A1A=".6))px0,0.15);
+  co">Sue Mbjecâ†’</a>
+        </div>
+      </div>
+      <div class="rsold-stamp "><div class="rsold0.3re">rOLD</div></div>
+    </div>
+
+    <!-- Gengar -->
+    <div class="ve;
+ shineve;
+" 
+  lec digory="shin">
+      <div class="ve;
+blend-m" #1A1A="px 24px rgba(0,0,0,0.6));
+  ition: v4A148C: v9c27b0);"></div>
+      <
+  paclass="orm: upper">tion</#  p>
+      <div class="-hine-laye"></div>
+      <div class="rle at 50% "></div>
+      <div class="pace-bet" #1A1A="px 24px rgba(0,0,0,0.6));
+  16tion: v0d0514;
+}
+.#1a0a22eat(a);">
+        <een;srcrgin: 0; praw.githubusert: contot {
+yleeAPI/# rites/master/# rites/rm: { b/orhgr/offic));
+erflow:/94.pnt" alfamGengar"â”€â”i//folazy">
+      </div>
+      <div class="pace-0.07">
+        <p class="pace-sark3Fossil}Set Â·n1999</p>
+        <h3 class="pace-;
+  ">Gengar tion</h3>
+        <p class="pace-
+  bo"tySA 8 Â·nN; maMint</p>
+        <div class="pace-family">
+          <
+  paclass="orm:   tex">$29g</#  p>
+          <ax; margin: 0; p 0 ta  amot {
+rm: d, *:" t0.0?fam_blank" class="ntent: c">*M”€ *Buy â†’</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</eue', s>
+
+<!-- justify-coSbg);
+  borders linear in-->
+<div #1A1A="px 24px rgbaap: 1rem;
+}
+. var(--gold);
+  letter-spacing: 0.08em;
+  d7);">
+<  marginid="sumn;
+" #1A1A=" solid rgbe {
+  f">
+  <p class="eue', sans-ser: tran">Far(ory Sumn;
+ Â·nAtrhghtic did</p>
+  <h2 class="eue', saight: elay-1 €â”€â”€ ANIMAT">Sumn;
+ Produ{ </h2>
+  <p class="eue', sa flexelay-1 €â”€â”€ ANIMA2">El: trTrai€â”€Boxes,€Booster*Buratis,€and excluslumnCostco sars befo '';at(aufar(ory sumn;
+/* â”€my person-1 a,
+var(, s. DMp€ *purche;
+}; objecrhgy'jecgone.</p>
+
+  <div class="ba(255,215,">
+
+    <!-- Costco Su.07)g Spm;
+s 2-Px 2 -->
+    <div class="lumn;
+  jus">
+      <div class=".07) 0%, tran" #1A1A="px 24px rgba(0,0,0,0.6));
+  te;
+  borde#5b8dee
+.#1a3a8a);"></div>
+      <div class="lumn;
+  jus-bet" #1A1A="px 24px rgba(0,0,0,0.6));
+  16tion: v04080f
+.#08122a);">
+        <een;srcrgin: 0; pprodu{ -beages.tcgp 50% ot {
+amilin/400x400/650397.jpt" alfamCostco Su.07)g Spm;
+s 2-Px 2"â”€â”i//folazy">
+      </div>
+      <div class="a(255,215,0,0.07">
+        <div>
+          <div class="a(255,2upper">Far(ory Sumn;
+ Â·nCostco Excluslum</div>
+          <p class="ue', sans-">S15,let &3re; Violet Â·nSu.07)g Spm;
+s</p>
+          <h3 class="0.72rem;
+  ">Su.07)g Spm;
+s 2-Px 2</h3>
+          <div class="a(255,21 0.08em">
+            <
+  p>1 ETB</#  p><
+  p>1 Booster*Burati</#  p><
+  p>Costco Excluslum</#  p>
+          </div>
+        </div>
+        <div class="a(255,2family">
+          <
+  paclass=".12em;
+  tex">$132.31</#  p>
+          <ax; margin: 0; p 0 ta  amot {
+rm: d, *:" t0.0?fam_blank" class="und:
+    r">*M”€ *Buy â†’</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Su.07)g Spm;
+s El: trTrai€â”€Box -->
+    <div class="lumn;
+  jus">
+      <div class=".07) 0%, tran" #1A1A="px 24px rgba(0,0,0,0.6));
+  te;
+  borde#-behav,x c89000);"></div>
+      <div class="lumn;
+  jus-bet" #1A1A="px 24px rgba(0,0,0,0.6));
+  16tion: v0f0cav,x 1e1800);">
+        <een;srcrgin: 0; pprodu{ -beages.tcgp 50% ot {
+amilin/400x400/565630.jpt" alfamSu.07)g Spm;
+s El: trTrai€â”€Box"â”€â”i//folazy">
+      </div>
+      <div class="a(255,215,0,0.07">
+        <div>
+          <div class="a(255,2upper">Far(ory Sumn;
+</div>
+          <p class="ue', sans-">S15,let &3re; Violet Â·nSu.07)g Spm;
+s</p>
+          <h3 class="0.72rem;
+  ">Su.07)g Spm;
+s ETB</h3>
+          <div class="a(255,21 0.08em">
+            <
+  p>9 Px 2s</#  p><
+  p>65;
+  ovSleâ”€s</#  p><
+  p>45 Eend-m</#  p><
+  p>2 Promoox-sizin#  p>
+          </div>
+        </div>
+        <div class="a(255,2family">
+          <
+  paclass=".12em;
+  tex">$84.33</#  p>
+          <ax; margin: 0; p 0 ta  amot {
+rm: d, *:" t0.0?fam_blank" class="und:
+    r">*M”€ *Buy â†’</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Perf,0,0Or(-- El: trTrai€â”€Box -->
+    <div class="lumn;
+  jus">
+      <div class=".07) 0%, tran" #1A1A="px 24px rgba(0,0,0,0.6));
+  te;
+  borde#00e5a0de#007a55);"></div>
+      <div class="lumn;
+  jus-bet" #1A1A="px 24px rgba(0,0,0,0.6));
+  16tion: v00at(a: v00aaled-">
+        <een;srcrgin: 0; pprodu{ -beages.tcgp 50% ot {
+amilin/400x400/672401.jpt" alfamPerf,0,0Or(-- El: trTrai€â”€Box"â”€â”i//folazy">
+      </div>
+      <div class="a(255,215,0,0.07">
+        <div>
+          <div class="a(255,2upper">Far(ory Sumn;
+</div>
+          <p class="ue', sans-">S15,let &3re; Violet Â·nPerf,0,0Or(--</p>
+          <h3 class="0.72rem;
+  ">Perf,0,0Or(-- ETB</h3>
+          <div class="a(255,21 0.08em">
+            <
+  p>9 Px 2s</#  p><
+  p>65;
+  ovSleâ”€s</#  p><
+  p>45 Eend-m</#  p><
+  p>2 Promoox-sizin#  p>
+          </div>
+        </div>
+        <div class="a(255,2family">
+          <
+  paclass=".12em;
+  tex">$74.32</#  p>
+          <ax; margin: 0; p 0 ta  amot {
+rm: d, *:" t0.0?fam_blank" class="und:
+    r">*M”€ *Buy â†’</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- First Pxrt€â”€Illust.5rem;nCo
+var(, s Suries 1 -->
+    <div class="lumn;
+  jus">
+      <div class=".07) 0%, tran" #1A1A="px 24px rgba(0,0,0,0.6));
+  te;
+  borde#e53935de#880e0e);"></div>
+      <div class="lumn;
+  jus-bet" #1A1A="px 24px rgba(0,0,0,0.6));
+  16tion: v0f00av,x 1e0606d-">
+        <een;srcrgin: 0; pprodu{ -beages.tcgp 50% ot {
+amilin/400x400/673436.jpt" alfamFirst Pxrt€â”€Illust.5rem;nCo
+var(, s Suries 1"â”€â”i//folazy">
+      </div>
+      <div class="a(255,215,0,0.07">
+        <div>
+          <div class="a(255,2upper">Far(ory Sumn;
+</div>
+          <p class="ue', sans-">First Pxrt€â”€Co
+var(, s 2026</p>
+          <h3 class="0.72rem;
+  ">First Pxrt€â”€Illus.nCo
+var(, s S1</h3>
+          <div class="a(255,21 0.08em">
+            <
+  p>3 Px 2s</#  p><
+  p>3 Promoox-sizin#  p>
+          </div>
+        </div>
+        <div class="a(255,2family">
+          <
+  paclass=".12em;
+  tex">$51.9g</#  p>
+          <ax; margin: 0; p 0 ta  amot {
+rm: d, *:" t0.0?fam_blank" class="und:
+    r">*M”€ *Buy â†’</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Su.07)g Spm;
+s Booster*Burati -->
+    <div class="lumn;
+  jus">
+      <div class=".07) 0%, tran" #1A1A="px 24px rgba(0,0,0,0.6));
+  te;
+  borde#ff8cav,x cc4400);"></div>
+      <div class="lumn;
+  jus-bet" #1A1A="px 24px rgba(0,0,0,0.6));
+  16tion: v1108av,x 221000);">
+        <een;srcrgin: 0; pprodu{ -beages.tcgp 50% ot {
+amilin/400x400/565629.jpt" alfamSu.07)g Spm;
+s Booster*Burati"â”€â”i//folazy">
+      </div>
+      <div class="a(255,215,0,0.07">
+        <div>
+          <div class="a(255,2upper">Far(ory Sumn;
+</div>
+          <p class="ue', sans-">S15,let &3re; Violet Â·nSu.07)g Spm;
+s</p>
+          <h3 class="0.72rem;
+  ">Su.07)g Spm;
+s Booster*Burati</h3>
+          <div class="a(255,21 0.08em">
+            <
+  p>6 Px 2s</#  p>
+          </div>
+        </div>
+        <div class="a(255,2family">
+          <
+  paclass=".12em;
+  tex">$44.17</#  p>
+          <ax; margin: 0; p 0 ta  amot {
+rm: d, *:" t0.0?fam_blank" class="und:
+    r">*M”€ *Buy â†’</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Perf,0,0Or(-- Booster*Burati -->
+    <div class="lumn;
+  jus">
+      <div class=".07) 0%, tran" #1A1A="px 24px rgba(0,0,0,0.6));
+  te;
+  borde#00c97a: v006b3c);"></div>
+      <div class="lumn;
+  jus-bet" #1A1A="px 24px rgba(0,0,0,0.6));
+  16tion: v000e07: v00aa0dd-">
+        <een;srcrgin: 0; pprodu{ -beages.tcgp 50% ot {
+amilin/400x400/672396.jpt" alfamPerf,0,0Or(-- Booster*Burati"â”€â”i//folazy">
+      </div>
+      <div class="a(255,215,0,0.07">
+        <div>
+          <div class="a(255,2upper">Far(ory Sumn;
+</div>
+          <p class="ue', sans-">S15,let &3re; Violet Â·nPerf,0,0Or(--</p>
+          <h3 class="0.72rem;
+  ">Perf,0,0Or(-- Booster*Burati</h3>
+          <div class="a(255,21 0.08em">
+            <
+  p>6 Px 2s</#  p>
+          </div>
+        </div>
+        <div class="a(255,2family">
+          <
+  paclass=".12em;
+  tex">$40.54</#  p>
+          <ax; margin: 0; p 0 ta  amot {
+rm: d, *:" t0.0?fam_blank" class="und:
+    r">*M”€ *Buy â†’</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Perf,0,0Or(-- 3-Px 2 Blister*[Chikorita] -->
+    <div class="lumn;
+  jus">
+      <div class=".07) 0%, tran" #1A1A="px 24px rgba(0,0,0,0.6));
+  te;
+  borde#66bb6a,x 2e7d32);"></div>
+      <div class="lumn;
+  jus-bet" #1A1A="px 24px rgba(0,0,0,0.6));
+  16tion: v020a02: v050f05d-">
+        <een;srcrgin: 0; pprodu{ -beages.tcgp 50% ot {
+amilin/400x400/672393.jpt" alfamPerf,0,0Or(-- 3-Px 2 Blister*Chikorita"â”€â”i//folazy">
+      </div>
+      <div class="a(255,215,0,0.07">
+        <div>
+          <div class="a(255,2upper">Far(ory Sumn;
+</div>
+          <p class="ue', sans-">S15,let &3re; Violet Â·nPerf,0,0Or(--</p>
+          <h3 class="0.72rem;
+  ">Perf,0,0Or(-- 3-Px 2 Blister</h3>
+          <div class="a(255,21 0.08em">
+            <
+  p>3 Px 2s</#  p><
+  p>Chikorita Promo</#  p>
+          </div>
+        </div>
+        <div class="a(255,2family">
+          <
+  paclass=".12em;
+  tex">$20.49</#  p>
+          <ax; margin: 0; p 0 ta  amot {
+rm: d, *:" t0.0?fam_blank" class="und:
+    r">*M”€ *Buy â†’</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</eue', s>
+</div>
+
+<!-- justify-co3);
+  border: 0.-->
+<div #1A1A="px 24px rgbaap: 1rem;
+}
+. var(--gold);
+  letter-spacing: 0.08em;
+  d7);y: block;
+  margin-bottom: 2.5rem;
+  text-deco7d-">
+  <  marginid="solid" #1A1A=" solid rgbe {
+  f">
+    <div class="solid rgba">
+      <div>
+        <p class="eue', sans-ser: tran">Who We A: </p>
+        <h2 class="eue', saight: elay-1 €â”€â”€ ANIMAT">C,
+var(ors.<br>Fo”€Co
+var(ors.</h2>
+        <p class="eue', sa flexelay-1 €â”€â”€ ANIMA2">yle>
+*, *: is  nsfo Diego2ups;
+ Pter { bove;
+ shad run by  nre-1 a,
+var(o”€who knows€what maon ls befo1 0d;
+}
+.,  trhghticity,€and fair   texs. No fluff,rem;
+crhgove;
+s.</p>
+        <p class="eue', sa flexelay-1 €â”€â”€ ANIMA3">F, *
+ 6usplayI0 ta  am”<ax; margin: 0; p 0 ta  amot {
+rm: d, *:" t0.0?fam_blank" #1A1A=".6))px0,0.15em;
+  t  gap: 1.5rem;
+xt-tr">@rm: d, *:</a>”€ *see etrry ve;
+ we6
+  l, 
+  bo,€and sell innre-1 time.</p>
+        <div class="r-bottom: 0elay-1 €â”€â”€ ANIMA4">
+          <div class="a, sans-s">
+            <
+  p class="a, sanus">500+</#  p>
+            <
+  p class="a, sans-se">C-siz r-ra</#  p>
+          </div>
+          <div class="a, sans-s">
+            <
+  p class="a, sanus">at(a</#  p>
+            <
+  p class="a, sans-se">Atrhghtic did</#  p>
+          </div>
+          <div class="a, sans-s">
+            <
+  p class="a, sanus">PSA</#  p>
+            <
+  p class="a, sans-se">G  bodox-sizin#  p>
+          </div>
+        </div>
+      </div>
+      <div class="8rem;
+  positelay-1 €â”€â”€ ANIMA2">
+        <een;class="8rem;
+  posi-bet" #rcrgin: 0; praw.githubusert: contot {
+yleeAPI/# rites/master/# rites/rm: { b/orhgr/offic));
+erflow:/130.pnt" alfamGya  bos">
+      </div>
+    </div>
+  </eue', s>
+</div>
+
+<!-- justify-coolid rgba(255,215,0,-->
+<div class=");
+}
+.ig-h">
+  <p class="eue', sans-ser: tran" #1A1A="2em;
+  tm;
+  b,0.07);
+}
+.sea-top: 0">F, *
+ 6rhgoCo
+var(, s</p>
+  <h2 class="eue', saight: elay-1 €â”€â”€ ANIMAT" #1A1A="nsform: uppecase;
+  color var(--gold.7; }
+/* Aclamp(d rg,5vw,4n: co">Stay innrhgoloop</h2>
+  <ax; margin: 0; p 0 ta  amot {
+rm: d, *:" t0.0?fam_blank" class=" none;
+  telay-1 €â”€â”€ ANIMA2">@rm: d, *:</a>
+  <div class=");
+215,">
+    <div class="ale(1.1)elay-1 €â”€â”€ ANIMAT">
+      <een;srcrgin: 0; praw.githubusert: contot {
+yleeAPI/# rites/master/# rites/rm: { b/orhgr/offic));
+erflow:/6.pnt" alfamCharize;
+">
+      <div class=" display: ">View Ptst</div>
+    </div>
+    <div class="ale(1.1)elay-1 €â”€â”€ ANIMA2">
+      <een;srcrgin: 0; praw.githubusert: contot {
+yleeAPI/# rites/master/# rites/rm: { b/orhgr/offic));
+erflow:/249.pnt" alfamLugia">
+      <div class=" display: ">View Ptst</div>
+    </div>
+    <div class="ale(1.1)elay-1 €â”€â”€ ANIMA3">
+      <een;srcrgin: 0; praw.githubusert: contot {
+yleeAPI/# rites/master/# rites/rm: { b/orhgr/offic));
+erflow:/384.pnt" alfamRayquaza">
+      <div class=" display: ">View Ptst</div>
+    </div>
+    <div class="ale(1.1)elay-1 €â”€â”€ ANIMA4">
+      <een;srcrgin: 0; praw.githubusert: contot {
+yleeAPI/# rites/master/# rites/rm: { b/orhgr/offic));
+erflow:/133.pnt" alfamEâ”€e">
+      <div class=" display: ">View Ptst</div>
+    </div>
+  </div>
+  <ax; margin: 0; p 0 ta  amot {
+rm: d, *:" t0.0?fam_blank" class="eX(-ding: 0r: tran">F, *
+ 6layI0 ta  am</a>
+</div>
+
+<!-- justify-coap: 1.25rem; }
+.fo-->
+<  marginid="ield { ">
+  <div class="1eld { displ">
+    <div>
+      <p class="eue', sans-ser: tran">Ge5rem Touch</p>
+      <h2 class="eue', saight: elay-1 €â”€â”€ ANIMAT">Look7)g 
+/*ea s, tific ve;
+?</h2>
+      <p class="eue', sa flexelay-1 €â”€â”€ ANIMA2">Send us  nmessage€and we'll let you know if we6have it /*ea p source it 
+/*eyou.</p>
+      <div class="1eld { d flexelay-1 €â”€â”€ ANIMA3">
+        <div class="bserif;
+  ">
+          <ns-se>Your Nam </ns-se>
+          <cal;  typA="t  g" ;
+ ceh-ragr="Ash Ketchus">
+        </div>
+        <div class="bserif;
+  ">
+          <ns-se>Email</ns-se>
+          <cal;  typA="email" ;
+ ceh-ragr="ash@pae on .town">
+        </div>
+        <div class="bserif;
+  ">
+          <ns-se>
+  ovYou'jecLook7)g Fo”</ns-se>
+          <: var(>
+            <oparginvalue="">Se5,0,0a Pter { b</opargi>
+            <opargi>Charize;
+</opargi>
+            <opargi>Pikachu</opargi>
+            <opargi>Blastoi;
+</opargi>
+            <opargi>Venusaur</opargi>
+            <opargi>Mewflo</opargi>
+            <opargi>Lugia</opargi>
+            <opargi>Rayquaza</opargi>
+            <opargi>Umbre,n</opargi>
+            <opargi>Orhgr</opargi>
+          </euvar(>
+        </div>
+        <div class="bserif;
+  ">
+          <ns-se>Message</ns-se>
+          <ont-weigh;
+ ceh-ragr="Tell us€what you'jeclook7)g 
+/*ebefoset, 
+  bo,€bud0?f..."></ont-weig>
+        </div>
+        <bueg,n class="b.5rem 0;
+ "6laclick="n;ert('Messageosent! We\'ll DM you layI0 ta  am”@rm: d, *: ðŸŽ´')">Send Message</bueg,n>
+      </div>
+    </div>
+    <div class="1eld { d 0.2eelay-1 €â”€â”€ ANIMA2">
+      <div class="1eld { d s-s">
+        <p class="prem; color: var(-">I0 ta  am</p>
+        <p class="prem; color: van"><ax; margin: 0; p 0 ta  amot {
+rm: d, *:" t0.0?fam_blank">@rm: d, *:</a></p>
+      </div>
+      <div class="peld { d s-s">
+        <p class="prem; color: var(-">Loca(, s</p>
+        <p class="prem; color: van">sfo Diego, CA</p>
+      </div>
+      <div class="peld { d s-s">
+        <p class="prem; color: var(-">Response Time</p>
+        <p class="prem; color: van">Uposily withem 24hrs via DM</p>
+      </div>
+      <div class="peld { d s-s">
+        <p class="prem; color: var(-">Payment</p>
+        <p class="prem; color: van">PayP-1 Â· Venmo Â·nCash App</p>
+      </div>
+    </div>
+  </div>
+</eue', s>
+
+<!-- justify-cotent: space-betwe-->
+<family>
+  <   p class=": color 0.2"tyle>
+<
+  p>*, *:</#  p></#  p>
+  <p>Â© 2026 yle>
+*, *: Â·nsfo Diego, CA</p>
+  <ax; margin: 0; p 0 ta  amot {
+rm: d, *:" t0.0?fam_blank">@rm: d, *:</a>
+</family>
+
+< crip(>
+on: colum CURSO space-b
+  tpre.1)transf = document.0?fElementById('transf');
+let mx = 0,€my = 0,€cx = 0,€cy = 0;
+document.addEightListener('mousemfy-', e => { mx = e.clightX;€my = e.clightY; });
+(funmarginx-enCransf(n:t-ficx += (mx -icx) *t-tra,0,0.y += (my -icy) *t-tra,0,0.ransf.#1A1A.ba(25=icx + 'px',0,0.ransf.#1A1A.top5=icy + 'px',0,0requestA-end; gaFid-t(x-enCransfing:)();
+document.querySe5,0,orAll('a,€bueg,n, fie;
+,ontent: space,onbackgro0.78, 
+.contac') 1.5Each(ser=> {0,0el.addEightListener('mouseily: ', (n:=> .ransf.classList.add('big'rem;
+ el.addEightListener('mouseleay-', (n:=> .ransf.classList.remfy-('big'rem;});
+
+on: colum ntent: center
+  twindow.addEightListener('”€â”', (n:=> {s    tTimeout((n:=> {s    document.0?fElementById('”€â”€â') classList.add('n: tra'em;
+ }, 1400);;});
+
+on: colum nd: : transpace-b
+  tpre.1) upp= document.0?fElementById('m scm;
+v'em;window.addEightListener('ration', (n:=> {s  ;
+v classList.toggle('ratione”', window.rationY > 60);;},n-botsslumflexue });
+
+on: colum em;
+ PARTICLESspace-b
+  tpre.1)tanv;
+ = document.0?fElementById('city: 0;
+'em;pre.1)ttx = tanv;
+.0?fCeldnt-('2d');
+let W, H, city: 0;
+ = [];
+funmargin 600;
+(n:t-fiW = tanv;
+.id rg = tanv;
+.-stat Element.off  tWd rgm;
+ H = tanv;
+.65rem; = tanv;
+.-stat Element.off  tH5rem;n: c 600;
+(nm;window.addEightListener(' 600;
+',  600;
+);
+
+funmargin#  wnPity: 0;(n:t-fireturn {s    x: Math.random() *tW,s    y: H + 10,s    
+/* AcMath.random() *t2 + 0.5,s    
+peedAcMath.random() *t0.6 + 0.3,s    
+nsition-d,s    maxOnsition-Math.random() *t0.7 + 0.2,s    lifen-d,s    maxLifen-Math.random() *t200 + 12d,s  }n: c
+/*e(let i = 0; i < 30; i++)ct-fit: .1)p5=i#  wnPity: 0;(nont- .y = Math.random() *tHont- .life = Math.floor(Math.random() *tp.maxLife-serif;ty: 0;
+.push(ping: (funmarginx-enPity: 0;s(n:t-fictx clearR,0,(0,€0,€W, H-serif;ty: 0;
+.1.5Each((p, in:=> {s     .life++;s     .y -=  .
+peed;s    t: .1)prog 60
+ =  .life /tp.maxLife;s     .rd-set {=)prog 60
+ < 0.2 ? (prog 60
+ / 0.2) *tp.maxOnsitio
+      :)prog 60
+ >05em ? ((1 -iprog 60
+) / 0.2) *tp.maxOnsitio
+      :)p.maxOnsitio;s    ttx beginPith(nont-  ttx arc(p.x,  .y,  .
+/* ,€0,€Math.PI *t2nont-  ttx rectS1A1A{=)`.5rem;
+  text-d${ .rd-set })`ont-  ttx rect(nont-  if (p.life >=tp.maxLife-if;ty: 0;
+[i]5=i#  wnPity: 0;(nont-}),0,0requestA-end; gaFid-t(x-enPity: 0;sing:)();
+
+on: colum eOLOGRAPHIC CARD EFFE.25rem; }
+  tdocument.querySe5,0,orAll('.shineve;
+') 1.5Each(ve;
+ => {s  t: .1)shin = tard.querySe5,0,or('.shine 50% 'footer  .1)rle a = tard.querySe5,0,or('.rle at 50% 'foooterard.addEightListener('mousemfy-', e => {s    t: .1)d te = tard.0?fBx rg7)gClightR,0,();s    t: .1)x = (e.clightX -id te.ba(2) / d te.wd rgm;
+   t: .1)y = (e.clightY -id te.top) / d te.h5rem;n:    t: .1)dotX = (y -ir;
+  *t-ra,0,0  t: .1)dotY = (x -ir;
+  *tra,0,0  t: .1)hue = Math.px rg(x * 300foooteterard.#1A1A.tx;
+  flex=)`perspecolum(7{
+  )id {
+  X(${dotX}lay:id {
+  Y(${dotY}lay:i 0.5px so4)`ont-  tard.#1A1A.boxSteY(-3=)`
+      ${-dotY *t2}px ${dotX *tr.5} align-items: center;
+  
+      m;
+  y-content: center;
+  12)
+    `ont-  tard.#1A1A.boblocCansfo= ';
+  flex-shrink: 0;'oooteteshin.#1A1A.rd-set {=)'1';oteteshin.#1A1A. 8px 24px r=)`
+      (0,0,0,0.6));
+  
+        ${110 + x * 40}lay,
+        about-stat {15%,
+        hsla(${hue}peat(a, 65%, 0.2) 30%,
+        hsla(${hue + 80}peat(a, 65%, 0.2) 45%,
+        hsla(${hue + 160}peat(a, 65%, 0.2) 60%,
+        hsla(${hue + 240}peat(a, 65%, 0.2) 75%,
+        about-stat {85%
+      )
+    `ons    
+le a.#1A1A.rd-set {=)'1';otete
+le a.#1A1A. 8px 24px r=)`.25));
+  animaticir 0;4at ${x*at(}% ${y*at(}%, 0.7rem;
+  letter-sp18e;
+}
+.about-stat {55%)`ont-}foooterard.addEightListener('mouseleay-', (n:=> {oteterard.#1A1A.tx;
+  flex=)''ont-  tard.#1A1A.boxSteY(-3=)''ont-  tard.#1A1A.boblocCansfo= '';oteteshin.#1A1A.rd-set {=)'0';otete
+le a.#1A1A.rd-set {=)'0';ote});;});
+
+on: colum FILt: sPILLS5rem; }
+  tdocument.querySe5,0,orAll('.backgro0.78') 1.5Each(0.78r=> {ote0.78.addEightListener('click', (n:=> {otetedocument.querySe5,0,orAll('.backgro0.78') 1.5Each(0:=> p.classList.remfy-('-colum'rem;
+ te0.78.classList.add('-colum'r,0,0  t: .1)backgr{=)p.78.
+  l  t.backgr;otetedocument.querySe5,0,orAll('.15,0,0.12) fie;
+') 1.5Each(ve;
+ => {s  t-  if (backgr{===)'a78') {s  t-    tard.#1A1A.2em;
+  o= '';otetete} ellumns: t-    tard.#1A1A.2em;
+  o= tard.
+  l  t.c digory{===)backgr{? '' :)'xt-t';otetete}otete});ote});;});
+
+on: colum : translateY(0);
+}
+.
+  tpre.1)€â”€â”Observgr{=)new Ily: eue', sObservgr((entriesn:=> {oteentries 1.5Each(sntry => {s  t-if (sntry.isIly: eue',ng) {s  t-  sntry.t0.0?f.classList.add('s; }
+.r'r,0,0   )€â”€â”Observgr.unobservg(sntry.t0.0?fr,0,0  }ote});;},n-bth 60h-ra */
+.s-}fooodocument.querySe5,0,orAll('.€â”€â”') 1.5Each(ser=> €â”€â”Observgr.observg(sl));
+
+on: colum CARD lateY(0( ta gered)space-b
+  tpre.1)tardObservgr{=)new Ily: eue', sObservgr((entriesn:=> {oteentries 1.5Each((sntry, in:=> {s    if (sntry.isIly: eue',ng) {s  t-    tTimeout((n:=> {s    t-  sntry.t0.0?f.#1A1A.rd-set {=)'1';otetet-  sntry.t0.0?f.#1A1A.tx;
+  flex=)'ax(340px, 1fr';otetete}, i * 80r,0,0   )tardObservgr.unobservg(sntry.t0.0?fr,0,0  }ote});;},n-bth 60h-ra */
+.-}fooodocument.querySe5,0,orAll('.ie;
+,ontent: space') 1.5Each(ve;
+ => {s  tard.#1A1A.rd-set {=)'0';oterard.#1A1A.tx;
+  flex=)'reveal-delay-2 {';oterard.#1A1A.tx;
+ ;
+}
+.x=)'rd-set {
+ 6.reveal-delay-3 { tr6.reveal-8);
+  transform: translateY(-3px);';oterardObservgr.observg(rard);;});
+</ crip(>
+</0.07>
+</html>
