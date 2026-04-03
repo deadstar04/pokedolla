@@ -860,1012 +860,690 @@ footer a:hover { color: var(--gold); }
 }
 .sealed-cta:hover { opacity: 0.7; }
 /* Accent stripe on left edge */
-.sealed-hadow(0 8px 24px rgba(0,0,0,0.6))px rgba9rem;
-  lett  gap: 1.5rem;
+.sealed-stripe {
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: 3px;
+  border-radius: 4px 0 0 4px;
 }
-.card {
-  background: var(1lex-se-round:
-    radial-gradient(ellipse 60% 50% at 50% 60%, rgba(255,215,0,0.07) 0%, transparent 70%),
-    repeating-linear-gradient(0deg, transparent, tr: 1.8rem;s0.7rgba(0,0,0,0.6))px rgba9rem;
- 6
-  coplaydial-g,0,0.07) 0% just%; object-fit: contain;
-  filter: drop-shadow(0 0 40px rgba(0%, transparent 70%);
-nsition-delay(255,215,0,0.25));
-  animati0.025) 4at 3;
-  letter-spacingin-right4e;
+/* Glow pulse on hover */
+.sealed-card::before {
+  content: '';
+  position: absolute; inset: 0;
+  border-radius: 4px;
+  opacity: 0;
+  background: radial-gradient(ellipse at 30% 50%, rgba(255,215,0,0.04) 0%, transparent 70%);
+  transition: opacity 0.3s;
+  pointer-events: none;
+  z-index: 0;
 }
-.about-stat { displndex: 2;
+.sealed-card:hover::before { opacity: 1; }
+
+/* ─── RESPONSIVE ─── */
+@media (max-width: 768px) {
+  nav { padding: 1rem 1.5rem; }
+  nav ul { display: none; }
+  section { padding: 4rem 1.5rem; }
+  .about-wrap, .contact-wrap { grid-template-columns: 1fr; gap: 3rem; }
+  .ig-grid { grid-template-columns: repeat(2, 1fr); }
+  footer { flex-direction: column; text-align: center; }
 }
-.card-set {
-  font- 40px; height: 40px; }
+</style>
+</head>
+<body>
 
-/* ──0n: column;
-  justify-ct%; objectex; flex-direction: column; gRESPnslIVEateX(0); }
-  tome5)) ( solid rgba768ion:t-fi,0);
-  transition: 
-  posit);
-   uppercas2em;
-  text-trans    margin-bottom: 0.4n: 
-  posit);
-   solid rgba, field { displayion: column; gap: 0.4rem; }rm-fiel3osit);
-   dark3);
- ius: 4px;
-  display: flex;
-  fl2t: cent);
-  family: orm-field textarea,
-.form {
-  font-family: 'kgrou</#1A1A1A</ogleapi0.07>
+<div id="cursor"></div>
 
-<div id="transf"></div>
-
-<!-- justify-content: center;
-  -->
-<div id="��─�">
-  <div class="��─�den;
-">
-    <div class="��─�drad"></div>
-    <div class="��─�d0deg, "></div>
-    <div class="��─�d, tran"></div>
-    <div class="��─�d0tn"></div>
+<!-- ─── LOADER ─── -->
+<div id="loader">
+  <div class="loader-ball">
+    <div class="loader-top"></div>
+    <div class="loader-bottom"></div>
+    <div class="loader-stripe"></div>
+    <div class="loader-btn"></div>
   </div>
-  <div class="��─�dloaderBt"tyle>
-<
-  p>*, *:</#  p></div>
+  <div class="loader-wordmark">Poké<span>Dolla</span></div>
 </div>
 
-<!-- justify-cond: rgba(10,10-->
-< uppid="m scm;
-v">
-  <ax; marg#" class="ter-spac"tyle>
-<
-  p>*, *:</#  p></a>
+<!-- ─── NAV ─── -->
+<nav id="main-nav">
+  <a href="#" class="nav-logo">Poké<span>Dolla</span></a>
   <ul>
-    <li><ax; marg#shad">Sm: les</a></li>
-    <li><ax; marg#sumn;
-">Sumn;
-</a></li>
-    <li><ax; marg#solid">Aolid</a></li>
-    <li><ax; marg#ield { ">Celd { </a></li>
+    <li><a href="#shop">Singles</a></li>
+    <li><a href="#sealed">Sealed</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#contact">Contact</a></li>
   </ul>
-  <ax; margin: 0; p 0 ta  amot {
-rm: d, *:" t0.0?fam_blank" class="ter-ig">
-    <
-  paclass=" displa"></#  p>
-    @rm: d, *:
+  <a href="https://instagram.com/pokedolla" target="_blank" class="nav-ig">
+    <span class="ig-icon"></span>
+    @pokedolla
   </a>
-</ter>
+</nav>
 
-<!-- justify-coem;
-  position:-->
-<div class="-mut">
-  <div class=", trans"></div>
-  <canv;
- id="city: 0;
-"></canv;
->
-  <div class="tent: '';wrap;
-}
-." #1A1A=" rgba(- 95%;radi1imgx; flex- fo;"></div>
-  <div class="tent: '';wrap;
-}
-." #1A1A="-line-1255,20deg, t20%;id rgb2255,265rem;
-2255,2x-end; gaield textar: trr,0,"></div>
-  <p class=", traards 0."tye, *::after { box-siz ·nsfo Diego</p>
-  <h1 class=", traight:"tyle>
-<
-  p class="em;
-">*, *:</#  p></h1>
-  <p class=", trasub">Rd: vf �s. Ry-1 value. Bu: 1}
-/*ea,
-var(ors.</p>
-  <div class=", tra  r">
-    <ax; marg#shad" class=" padding: 0">Shad Now</a>
-    <ax; margin: 0; p 0 ta  amot {
-rm: d, *:" t0.0?fam_blank" class="eX(-50%);
- ">F, *
- 6@rm: d, *:</a>
+<!-- ─── HERO ─── -->
+<div class="hero">
+  <div class="hero-bg"></div>
+  <canvas id="particles"></canvas>
+  <div class="pokeball spin-slow" style="right:-80px;top:15%;opacity:0.5;"></div>
+  <div class="pokeball spin-slow" style="left:-100px;bottom:20%;width:200px;height:200px;animation-direction:reverse;"></div>
+  <p class="hero-eyebrow">Premium Pokémon Cards · San Diego</p>
+  <h1 class="hero-title">Poké<span class="gold">Dolla</span></h1>
+  <p class="hero-sub">Rare finds. Real value. Built for collectors.</p>
+  <div class="hero-cta">
+    <a href="#shop" class="btn-primary">Shop Now</a>
+    <a href="https://instagram.com/pokedolla" target="_blank" class="btn-outline">Follow @pokedolla</a>
   </div>
-  <div class="-muted);
-  ">
-    <div class="rations */
-"></div>
-    ration
+  <div class="hero-scroll">
+    <div class="scroll-line"></div>
+    scroll
   </div>
 </div>
 
-<!-- justify-coker 25s linear in-->
-<div class="
-  fro">
-  <div class="
-}
-
-/* ─�">
+<!-- ─── TICKER ─── -->
+<div class="ticker">
+  <div class="ticker-inner">
     ✦ CHARIZARD &nbsp;&nbsp; ✦ PIKACHU &nbsp;&nbsp; ✦ BLASTOISE &nbsp;&nbsp; ✦ MEWTWO &nbsp;&nbsp; ✦ VENUSAUR &nbsp;&nbsp; ✦ LUGIA &nbsp;&nbsp; ✦ RAYQUAZA &nbsp;&nbsp; ✦ UMBREON &nbsp;&nbsp; ✦ GENGAR &nbsp;&nbsp; ✦ EEVEE &nbsp;&nbsp; ✦ CHARIZARD &nbsp;&nbsp; ✦ PIKACHU &nbsp;&nbsp; ✦ BLASTOISE &nbsp;&nbsp; ✦ MEWTWO &nbsp;&nbsp; ✦ VENUSAUR &nbsp;&nbsp; ✦ LUGIA &nbsp;&nbsp; ✦ RAYQUAZA &nbsp;&nbsp; ✦ UMBREON &nbsp;&nbsp; ✦ GENGAR &nbsp;&nbsp; ✦ EEVEE &nbsp;&nbsp;
   </div>
 </div>
 
-<!-- justify-coSHOPs linear in-->
-<  marginid="shad">
-  <p class="eue', sans-ser: tran">Cnter;
- Inightory</p>
-  <h2 class="eue', saight: elay-1 �── ANIMAT">F  furedox-sizinh2>
-  <p class="eue', sa flexelay-1 �── ANIMA2">Etrry ve;
- is  trhghtic did and 
-  bod. DMplayI0 ta  am�� *purche;
-}befowe mfy- fast.</p>
+<!-- ─── SHOP ─── -->
+<section id="shop">
+  <p class="section-label reveal">Current Inventory</p>
+  <h2 class="section-title reveal reveal-delay-1">Featured Cards</h2>
+  <p class="section-desc reveal reveal-delay-2">Every card is authenticated and graded. DM on Instagram to purchase — we move fast.</p>
 
-  <div class="background:elay-1 �── ANIMA3">
-    <bueg,n class="backgro0.78r-colum" 
-  lebackgr="n;
-">All</bueg,n>
-    <bueg,n class="backgro0.78" 
-  lebackgr="nd: ">Rd: </bueg,n>
-    <bueg,n class="backgro0.78" 
-  lebackgr="shin">tion</bueg,n>
-    <bueg,n class="backgro0.78" 
-  lebackgr="
-  bod">G  bod</bueg,n>
-    <ax; marg#sumn;
-" class="backgro0.78" #1A1A="t  gap: 1.5rem;
-xt-tr">→ Sumn;
- Produ{ </a>
+  <div class="filter-bar reveal reveal-delay-3">
+    <button class="filter-pill active" data-filter="all">All</button>
+    <button class="filter-pill" data-filter="rare">Rare</button>
+    <button class="filter-pill" data-filter="holo">Holo</button>
+    <button class="filter-pill" data-filter="graded">Graded</button>
+    <a href="#sealed" class="filter-pill" style="text-decoration:none;">→ Sealed Product</a>
   </div>
 
-  <div class="15,0,0.12)">
+  <div class="cards-grid">
 
-    <!-- Charize;
- -->
-    <div class="ve;
- shineve;
-" 
-  lec digory="nd: ">
-      <div class="ve;
-blend-m" #1A1A="px 24px rgba(0,0,0,0.6));
-  ition: verflow,x so6b35);"></div>
-      <
-  paclass="orm: uppercnd: ">Rd: </#  p>
-      <div class="-hine-laye"></div>
-      <div class="rle at 50% "></div>
-      <div class="pace-bet" #1A1A="px 24px rgba(0,0,0,0.6));
-  16tion: v1a0a05;
-}
-.#2d1208eat(a);">
-        <een;srcrgin: 0; praw.githubusert: contot {
-yleeAPI/# rites/master/# rites/rm: { b/orhgr/offic));
-erflow:/6.pnt" alfamCharize;
-"─�i//folazy">
+    <!-- Charizard -->
+    <div class="card holo-card" data-category="rare">
+      <div class="card-energy" style="background: linear-gradient(90deg, #E63946, #ff6b35);"></div>
+      <span class="card-badge rare">Rare</span>
+      <div class="holo-layer"></div>
+      <div class="shine-layer"></div>
+      <div class="card-img" style="background: linear-gradient(160deg, #1a0a05 0%, #2d1208 100%);">
+        <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/6.png" alt="Charizard" loading="lazy">
       </div>
-      <div class="pace-0.07">
-        <p class="pace-sark3Be;
-}Set ·n1999</p>
-        <h3 class="pace-;
-  ">Charize;
- tion</h3>
-        <p class="pace-
-  bo"tySA 9 ·nN; maMint</p>
-        <div class="pace-family">
-          <
-  paclass="orm:   tex">$1marg</#  p>
-          <ax; margin: 0; p 0 ta  amot {
-rm: d, *:" t0.0?fam_blank" class="ntent: c">*M�� *Buy →</a>
+      <div class="card-body">
+        <p class="card-set">Base Set · 1999</p>
+        <h3 class="card-name">Charizard Holo</h3>
+        <p class="card-grade">PSA 9 · Near Mint</p>
+        <div class="card-footer">
+          <span class="card-price">$1,200</span>
+          <a href="https://instagram.com/pokedolla" target="_blank" class="card-cta">DM to Buy →</a>
         </div>
       </div>
     </div>
 
     <!-- Pikachu -->
-    <div class="ve;
- shineve;
-" 
-  lec digory="shin">
-      <div class="ve;
-blend-m" #1A1A="px 24px rgba(0,0,0,0.6));
-  ition: v-behav,x solid );"></div>
-      <
-  paclass="orm: upper">tion</#  p>
-      <div class="-hine-laye"></div>
-      <div class="rle at 50% "></div>
-      <div class="pace-bet" #1A1A="px 24px rgba(0,0,0,0.6));
-  16tion: v1a1505;
-}
-.#2d2408eat(a);">
-        <een;srcrgin: 0; praw.githubusert: contot {
-yleeAPI/# rites/master/# rites/rm: { b/orhgr/offic));
-erflow:/25.pnt" alfamPikachu"─�i//folazy">
+    <div class="card holo-card" data-category="holo">
+      <div class="card-energy" style="background: linear-gradient(90deg, #FFD700, #ffe033);"></div>
+      <span class="card-badge">Holo</span>
+      <div class="holo-layer"></div>
+      <div class="shine-layer"></div>
+      <div class="card-img" style="background: linear-gradient(160deg, #1a1505 0%, #2d2408 100%);">
+        <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/25.png" alt="Pikachu" loading="lazy">
       </div>
-      <div class="pace-0.07">
-        <p class="pace-sark3Ju: le}Set ·n1999</p>
-        <h3 class="pace-;
-  ">Pikachu tion</h3>
-        <p class="pace-
-  bo"tySA 8 ·nN; maMint</p>
-        <div class="pace-family">
-          <
-  paclass="orm:   tex">$34g</#  p>
-          <ax; margin: 0; p 0 ta  amot {
-rm: d, *:" t0.0?fam_blank" class="ntent: c">*M�� *Buy →</a>
+      <div class="card-body">
+        <p class="card-set">Jungle Set · 1999</p>
+        <h3 class="card-name">Pikachu Holo</h3>
+        <p class="card-grade">PSA 8 · Near Mint</p>
+        <div class="card-footer">
+          <span class="card-price">$340</span>
+          <a href="https://instagram.com/pokedolla" target="_blank" class="card-cta">DM to Buy →</a>
         </div>
       </div>
     </div>
 
-    <!-- Blastoi;
-}-->
-    <div class="ve;
- shineve;
-" 
-  lec digory="nd: ">
-      <div class="ve;
-blend-m" #1A1A="px 24px rgba(0,0,0,0.6));
-  ition: v1565Cv,x 42a5f5);"></div>
-      <
-  paclass="orm: uppercnd: ">Rd: </#  p>
-      <div class="-hine-laye"></div>
-      <div class="rle at 50% "></div>
-      <div class="pace-bet" #1A1A="px 24px rgba(0,0,0,0.6));
-  16tion: v050d1a;
-}
-.#081628eat(a);">
-        <een;srcrgin: 0; praw.githubusert: contot {
-yleeAPI/# rites/master/# rites/rm: { b/orhgr/offic));
-erflow:/9.pnt" alfamBlastoi;
-"─�i//folazy">
+    <!-- Blastoise -->
+    <div class="card holo-card" data-category="rare">
+      <div class="card-energy" style="background: linear-gradient(90deg, #1565C0, #42a5f5);"></div>
+      <span class="card-badge rare">Rare</span>
+      <div class="holo-layer"></div>
+      <div class="shine-layer"></div>
+      <div class="card-img" style="background: linear-gradient(160deg, #050d1a 0%, #081628 100%);">
+        <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/9.png" alt="Blastoise" loading="lazy">
       </div>
-      <div class="pace-0.07">
-        <p class="pace-sark3Be;
-}Set ·n1999</p>
-        <h3 class="pace-;
-  ">Blastoi;
-}tion</h3>
-        <p class="pace-
-  bo"tySA 9 ·nN; maMint</p>
-        <div class="pace-family">
-          <
-  paclass="orm:   tex">$68g</#  p>
-          <ax; margin: 0; p 0 ta  amot {
-rm: d, *:" t0.0?fam_blank" class="ntent: c">*M�� *Buy →</a>
+      <div class="card-body">
+        <p class="card-set">Base Set · 1999</p>
+        <h3 class="card-name">Blastoise Holo</h3>
+        <p class="card-grade">PSA 9 · Near Mint</p>
+        <div class="card-footer">
+          <span class="card-price">$680</span>
+          <a href="https://instagram.com/pokedolla" target="_blank" class="card-cta">DM to Buy →</a>
         </div>
       </div>
     </div>
 
-    <!-- Venusaur}-->
-    <div class="ve;
- shineve;
-" 
-  lec digory="
-  bod">
-      <div class="ve;
-blend-m" #1A1A="px 24px rgba(0,0,0,0.6));
-  ition: v2E7D32: v66bb6a);"></div>
-      <
-  paclass="orm: upper">G  bod</#  p>
-      <div class="-hine-laye"></div>
-      <div class="rle at 50% "></div>
-      <div class="pace-bet" #1A1A="px 24px rgba(0,0,0,0.6));
-  16tion: v051a07;
-}
-.#082810eat(a);">
-        <een;srcrgin: 0; praw.githubusert: contot {
-yleeAPI/# rites/master/# rites/rm: { b/orhgr/offic));
-erflow:/3.pnt" alfamVenusaur"─�i//folazy">
+    <!-- Venusaur -->
+    <div class="card holo-card" data-category="graded">
+      <div class="card-energy" style="background: linear-gradient(90deg, #2E7D32, #66bb6a);"></div>
+      <span class="card-badge">Graded</span>
+      <div class="holo-layer"></div>
+      <div class="shine-layer"></div>
+      <div class="card-img" style="background: linear-gradient(160deg, #051a07 0%, #082810 100%);">
+        <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/3.png" alt="Venusaur" loading="lazy">
       </div>
-      <div class="pace-0.07">
-        <p class="pace-sark3Be;
-}Set ·n1999</p>
-        <h3 class="pace-;
-  ">Venusaur}tion</h3>
-        <p class="pace-
-  bo"tySA 8 ·nN; maMint</p>
-        <div class="pace-family">
-          <
-  paclass="orm:   tex">$42g</#  p>
-          <ax; margin: 0; p 0 ta  amot {
-rm: d, *:" t0.0?fam_blank" class="ntent: c">*M�� *Buy →</a>
+      <div class="card-body">
+        <p class="card-set">Base Set · 1999</p>
+        <h3 class="card-name">Venusaur Holo</h3>
+        <p class="card-grade">PSA 8 · Near Mint</p>
+        <div class="card-footer">
+          <span class="card-price">$420</span>
+          <a href="https://instagram.com/pokedolla" target="_blank" class="card-cta">DM to Buy →</a>
         </div>
       </div>
     </div>
 
-    <!-- Umbre,n befoSOLD}-->
-    <div class="ve;
-" 
-  lec digory="nd: ">
-      <div class="ve;
-blend-m" #1A1A="px 24px rgba(0,0,0,0.6));
-  ition: v1a0533: v6a0dad);"></div>
-      <
-  paclass="orm: uppercsm;
-">r-ra</#  p>
-      <div class="pace-bet" #1A1A="px 24px rgba(0,0,0,0.6));
-  16tion: v0a0514;
-}
-.#140a22eat(a);">
-        <een;srcrgin: 0; praw.githubusert: contot {
-yleeAPI/# rites/master/# rites/rm: { b/orhgr/offic));
-erflow:/197.pnt" alfamUmbre,n"─�i//folazy">
+    <!-- Umbreon — SOLD -->
+    <div class="card" data-category="rare">
+      <div class="card-energy" style="background: linear-gradient(90deg, #1a0533, #6a0dad);"></div>
+      <span class="card-badge sold">Sold</span>
+      <div class="card-img" style="background: linear-gradient(160deg, #0a0514 0%, #140a22 100%);">
+        <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/197.png" alt="Umbreon" loading="lazy">
       </div>
-      <div class="pace-0.07">
-        <p class="pace-sark3Neo Discotrry ·narg1</p>
-        <h3 class="pace-;
-  ">Umbre,n tion</h3>
-        <p class="pace-
-  bo"tySA 9 ·nN; maMint</p>
-        <div class="pace-family">
-          <
-  paclass="orm:   tex on: none;
-">rOLD</#  p>
-          <ax; margin: 0; p 0 ta  amot {
-rm: d, *:" t0.0?fam_blank" class="ntent: c" #1A1A=".6))px0,0.15);
-  co">Sue Mbjec→</a>
+      <div class="card-body">
+        <p class="card-set">Neo Discovery · 2001</p>
+        <h3 class="card-name">Umbreon Holo</h3>
+        <p class="card-grade">PSA 9 · Near Mint</p>
+        <div class="card-footer">
+          <span class="card-price sold-price">SOLD</span>
+          <a href="https://instagram.com/pokedolla" target="_blank" class="card-cta" style="color:var(--muted);">See More →</a>
         </div>
       </div>
-      <div class="rsold-stamp "><div class="rsold0.3re">rOLD</div></div>
+      <div class="sold-overlay"><div class="sold-stamp">SOLD</div></div>
     </div>
 
     <!-- Gengar -->
-    <div class="ve;
- shineve;
-" 
-  lec digory="shin">
-      <div class="ve;
-blend-m" #1A1A="px 24px rgba(0,0,0,0.6));
-  ition: v4A148C: v9c27b0);"></div>
-      <
-  paclass="orm: upper">tion</#  p>
-      <div class="-hine-laye"></div>
-      <div class="rle at 50% "></div>
-      <div class="pace-bet" #1A1A="px 24px rgba(0,0,0,0.6));
-  16tion: v0d0514;
-}
-.#1a0a22eat(a);">
-        <een;srcrgin: 0; praw.githubusert: contot {
-yleeAPI/# rites/master/# rites/rm: { b/orhgr/offic));
-erflow:/94.pnt" alfamGengar"─�i//folazy">
+    <div class="card holo-card" data-category="holo">
+      <div class="card-energy" style="background: linear-gradient(90deg, #4A148C, #9c27b0);"></div>
+      <span class="card-badge">Holo</span>
+      <div class="holo-layer"></div>
+      <div class="shine-layer"></div>
+      <div class="card-img" style="background: linear-gradient(160deg, #0d0514 0%, #1a0a22 100%);">
+        <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/94.png" alt="Gengar" loading="lazy">
       </div>
-      <div class="pace-0.07">
-        <p class="pace-sark3Fossil}Set ·n1999</p>
-        <h3 class="pace-;
-  ">Gengar tion</h3>
-        <p class="pace-
-  bo"tySA 8 ·nN; maMint</p>
-        <div class="pace-family">
-          <
-  paclass="orm:   tex">$29g</#  p>
-          <ax; margin: 0; p 0 ta  amot {
-rm: d, *:" t0.0?fam_blank" class="ntent: c">*M�� *Buy →</a>
+      <div class="card-body">
+        <p class="card-set">Fossil Set · 1999</p>
+        <h3 class="card-name">Gengar Holo</h3>
+        <p class="card-grade">PSA 8 · Near Mint</p>
+        <div class="card-footer">
+          <span class="card-price">$290</span>
+          <a href="https://instagram.com/pokedolla" target="_blank" class="card-cta">DM to Buy →</a>
         </div>
       </div>
     </div>
 
   </div>
-</eue', s>
+</section>
 
-<!-- justify-coSbg);
-  borders linear in-->
-<div #1A1A="px 24px rgbaap: 1rem;
-}
-. var(--gold);
-  letter-spacing: 0.08em;
-  d7);">
-<  marginid="sumn;
-" #1A1A=" solid rgbe {
-  f">
-  <p class="eue', sans-ser: tran">Far(ory Sumn;
- ·nAtrhghtic did</p>
-  <h2 class="eue', saight: elay-1 �── ANIMAT">Sumn;
- Produ{ </h2>
-  <p class="eue', sa flexelay-1 �── ANIMA2">El: trTrai�─Boxes,�Booster*Buratis,�and excluslumnCostco sars befo '';at(aufar(ory sumn;
-/* ─my person-1 a,
-var(, s. DMp� *purche;
-}; objecrhgy'jecgone.</p>
+<!-- ─── SEALED PRODUCT ─── -->
+<div style="background: var(--dark2); border-top: 0.5px solid rgba(255,215,0,0.07);">
+<section id="sealed" style="max-width:1300px;">
+  <p class="section-label reveal">Factory Sealed · Authenticated</p>
+  <h2 class="section-title reveal reveal-delay-1">Sealed Product</h2>
+  <p class="section-desc reveal reveal-delay-2">Elite Trainer Boxes, Booster Bundles, and exclusive Costco sets — all 100% factory sealed from my personal collection. DM to purchase before they're gone.</p>
 
-  <div class="ba(255,215,">
+  <div class="sealed-grid">
 
-    <!-- Costco Su.07)g Spm;
-s 2-Px 2 -->
-    <div class="lumn;
-  jus">
-      <div class=".07) 0%, tran" #1A1A="px 24px rgba(0,0,0,0.6));
-  te;
-  borde#5b8dee
-.#1a3a8a);"></div>
-      <div class="lumn;
-  jus-bet" #1A1A="px 24px rgba(0,0,0,0.6));
-  16tion: v04080f
-.#08122a);">
-        <een;srcrgin: 0; pprodu{ -beages.tcgp 50% ot {
-amilin/400x400/650397.jpt" alfamCostco Su.07)g Spm;
-s 2-Px 2"─�i//folazy">
+    <!-- Costco Surging Sparks 2-Pack -->
+    <div class="sealed-card">
+      <div class="sealed-stripe" style="background: linear-gradient(to bottom, #5b8dee, #1a3a8a);"></div>
+      <div class="sealed-card-img" style="background: linear-gradient(160deg, #04080f, #08122a);">
+        <img src="https://product-images.tcgplayer.com/fit-in/400x400/650397.jpg" alt="Costco Surging Sparks 2-Pack" loading="lazy">
       </div>
-      <div class="a(255,215,0,0.07">
+      <div class="sealed-card-body">
         <div>
-          <div class="a(255,2upper">Far(ory Sumn;
- ·nCostco Excluslum</div>
-          <p class="ue', sans-">S15,let &3re; Violet ·nSu.07)g Spm;
-s</p>
-          <h3 class="0.72rem;
-  ">Su.07)g Spm;
-s 2-Px 2</h3>
-          <div class="a(255,21 0.08em">
-            <
-  p>1 ETB</#  p><
-  p>1 Booster*Burati</#  p><
-  p>Costco Excluslum</#  p>
+          <div class="sealed-badge">Factory Sealed · Costco Exclusive</div>
+          <p class="sealed-set">Scarlet &amp; Violet · Surging Sparks</p>
+          <h3 class="sealed-name">Surging Sparks 2-Pack</h3>
+          <div class="sealed-contents">
+            <span>1 ETB</span><span>1 Booster Bundle</span><span>Costco Exclusive</span>
           </div>
         </div>
-        <div class="a(255,2family">
-          <
-  paclass=".12em;
-  tex">$132.31</#  p>
-          <ax; margin: 0; p 0 ta  amot {
-rm: d, *:" t0.0?fam_blank" class="und:
-    r">*M�� *Buy →</a>
+        <div class="sealed-footer">
+          <span class="sealed-price">$132.31</span>
+          <a href="https://instagram.com/pokedolla" target="_blank" class="sealed-cta">DM to Buy →</a>
         </div>
       </div>
     </div>
 
-    <!-- Su.07)g Spm;
-s El: trTrai�─Box -->
-    <div class="lumn;
-  jus">
-      <div class=".07) 0%, tran" #1A1A="px 24px rgba(0,0,0,0.6));
-  te;
-  borde#-behav,x c89000);"></div>
-      <div class="lumn;
-  jus-bet" #1A1A="px 24px rgba(0,0,0,0.6));
-  16tion: v0f0cav,x 1e1800);">
-        <een;srcrgin: 0; pprodu{ -beages.tcgp 50% ot {
-amilin/400x400/565630.jpt" alfamSu.07)g Spm;
-s El: trTrai�─Box"─�i//folazy">
+    <!-- Surging Sparks Elite Trainer Box -->
+    <div class="sealed-card">
+      <div class="sealed-stripe" style="background: linear-gradient(to bottom, #FFD700, #c89000);"></div>
+      <div class="sealed-card-img" style="background: linear-gradient(160deg, #0f0c00, #1e1800);">
+        <img src="https://product-images.tcgplayer.com/fit-in/400x400/565630.jpg" alt="Surging Sparks Elite Trainer Box" loading="lazy">
       </div>
-      <div class="a(255,215,0,0.07">
+      <div class="sealed-card-body">
         <div>
-          <div class="a(255,2upper">Far(ory Sumn;
-</div>
-          <p class="ue', sans-">S15,let &3re; Violet ·nSu.07)g Spm;
-s</p>
-          <h3 class="0.72rem;
-  ">Su.07)g Spm;
-s ETB</h3>
-          <div class="a(255,21 0.08em">
-            <
-  p>9 Px 2s</#  p><
-  p>65;
-  ovSle─s</#  p><
-  p>45 Eend-m</#  p><
-  p>2 Promoox-sizin#  p>
+          <div class="sealed-badge">Factory Sealed</div>
+          <p class="sealed-set">Scarlet &amp; Violet · Surging Sparks</p>
+          <h3 class="sealed-name">Surging Sparks ETB</h3>
+          <div class="sealed-contents">
+            <span>9 Packs</span><span>65 Card Sleeves</span><span>45 Energy</span><span>2 Promo Cards</span>
           </div>
         </div>
-        <div class="a(255,2family">
-          <
-  paclass=".12em;
-  tex">$84.33</#  p>
-          <ax; margin: 0; p 0 ta  amot {
-rm: d, *:" t0.0?fam_blank" class="und:
-    r">*M�� *Buy →</a>
+        <div class="sealed-footer">
+          <span class="sealed-price">$84.33</span>
+          <a href="https://instagram.com/pokedolla" target="_blank" class="sealed-cta">DM to Buy →</a>
         </div>
       </div>
     </div>
 
-    <!-- Perf,0,0Or(-- El: trTrai�─Box -->
-    <div class="lumn;
-  jus">
-      <div class=".07) 0%, tran" #1A1A="px 24px rgba(0,0,0,0.6));
-  te;
-  borde#00e5a0de#007a55);"></div>
-      <div class="lumn;
-  jus-bet" #1A1A="px 24px rgba(0,0,0,0.6));
-  16tion: v00at(a: v00aaled-">
-        <een;srcrgin: 0; pprodu{ -beages.tcgp 50% ot {
-amilin/400x400/672401.jpt" alfamPerf,0,0Or(-- El: trTrai�─Box"─�i//folazy">
+    <!-- Perfect Order Elite Trainer Box -->
+    <div class="sealed-card">
+      <div class="sealed-stripe" style="background: linear-gradient(to bottom, #00e5a0, #007a55);"></div>
+      <div class="sealed-card-img" style="background: linear-gradient(160deg, #00100a, #001a12);">
+        <img src="https://product-images.tcgplayer.com/fit-in/400x400/672401.jpg" alt="Perfect Order Elite Trainer Box" loading="lazy">
       </div>
-      <div class="a(255,215,0,0.07">
+      <div class="sealed-card-body">
         <div>
-          <div class="a(255,2upper">Far(ory Sumn;
-</div>
-          <p class="ue', sans-">S15,let &3re; Violet ·nPerf,0,0Or(--</p>
-          <h3 class="0.72rem;
-  ">Perf,0,0Or(-- ETB</h3>
-          <div class="a(255,21 0.08em">
-            <
-  p>9 Px 2s</#  p><
-  p>65;
-  ovSle─s</#  p><
-  p>45 Eend-m</#  p><
-  p>2 Promoox-sizin#  p>
+          <div class="sealed-badge">Factory Sealed</div>
+          <p class="sealed-set">Scarlet &amp; Violet · Perfect Order</p>
+          <h3 class="sealed-name">Perfect Order ETB</h3>
+          <div class="sealed-contents">
+            <span>9 Packs</span><span>65 Card Sleeves</span><span>45 Energy</span><span>2 Promo Cards</span>
           </div>
         </div>
-        <div class="a(255,2family">
-          <
-  paclass=".12em;
-  tex">$74.32</#  p>
-          <ax; margin: 0; p 0 ta  amot {
-rm: d, *:" t0.0?fam_blank" class="und:
-    r">*M�� *Buy →</a>
+        <div class="sealed-footer">
+          <span class="sealed-price">$74.32</span>
+          <a href="https://instagram.com/pokedolla" target="_blank" class="sealed-cta">DM to Buy →</a>
         </div>
       </div>
     </div>
 
-    <!-- First Pxrt�─Illust.5rem;nCo
-var(, s Suries 1 -->
-    <div class="lumn;
-  jus">
-      <div class=".07) 0%, tran" #1A1A="px 24px rgba(0,0,0,0.6));
-  te;
-  borde#e53935de#880e0e);"></div>
-      <div class="lumn;
-  jus-bet" #1A1A="px 24px rgba(0,0,0,0.6));
-  16tion: v0f00av,x 1e0606d-">
-        <een;srcrgin: 0; pprodu{ -beages.tcgp 50% ot {
-amilin/400x400/673436.jpt" alfamFirst Pxrt�─Illust.5rem;nCo
-var(, s Suries 1"─�i//folazy">
+    <!-- First Partner Illustration Collection Series 1 -->
+    <div class="sealed-card">
+      <div class="sealed-stripe" style="background: linear-gradient(to bottom, #e53935, #880e0e);"></div>
+      <div class="sealed-card-img" style="background: linear-gradient(160deg, #0f0000, #1e0606);">
+        <img src="https://product-images.tcgplayer.com/fit-in/400x400/673436.jpg" alt="First Partner Illustration Collection Series 1" loading="lazy">
       </div>
-      <div class="a(255,215,0,0.07">
+      <div class="sealed-card-body">
         <div>
-          <div class="a(255,2upper">Far(ory Sumn;
-</div>
-          <p class="ue', sans-">First Pxrt�─Co
-var(, s 2026</p>
-          <h3 class="0.72rem;
-  ">First Pxrt�─Illus.nCo
-var(, s S1</h3>
-          <div class="a(255,21 0.08em">
-            <
-  p>3 Px 2s</#  p><
-  p>3 Promoox-sizin#  p>
+          <div class="sealed-badge">Factory Sealed</div>
+          <p class="sealed-set">First Partner Collection 2026</p>
+          <h3 class="sealed-name">First Partner Illus. Collection S1</h3>
+          <div class="sealed-contents">
+            <span>3 Packs</span><span>3 Promo Cards</span>
           </div>
         </div>
-        <div class="a(255,2family">
-          <
-  paclass=".12em;
-  tex">$51.9g</#  p>
-          <ax; margin: 0; p 0 ta  amot {
-rm: d, *:" t0.0?fam_blank" class="und:
-    r">*M�� *Buy →</a>
+        <div class="sealed-footer">
+          <span class="sealed-price">$51.90</span>
+          <a href="https://instagram.com/pokedolla" target="_blank" class="sealed-cta">DM to Buy →</a>
         </div>
       </div>
     </div>
 
-    <!-- Su.07)g Spm;
-s Booster*Burati -->
-    <div class="lumn;
-  jus">
-      <div class=".07) 0%, tran" #1A1A="px 24px rgba(0,0,0,0.6));
-  te;
-  borde#ff8cav,x cc4400);"></div>
-      <div class="lumn;
-  jus-bet" #1A1A="px 24px rgba(0,0,0,0.6));
-  16tion: v1108av,x 221000);">
-        <een;srcrgin: 0; pprodu{ -beages.tcgp 50% ot {
-amilin/400x400/565629.jpt" alfamSu.07)g Spm;
-s Booster*Burati"─�i//folazy">
+    <!-- Surging Sparks Booster Bundle -->
+    <div class="sealed-card">
+      <div class="sealed-stripe" style="background: linear-gradient(to bottom, #ff8c00, #cc4400);"></div>
+      <div class="sealed-card-img" style="background: linear-gradient(160deg, #110800, #221000);">
+        <img src="https://product-images.tcgplayer.com/fit-in/400x400/565629.jpg" alt="Surging Sparks Booster Bundle" loading="lazy">
       </div>
-      <div class="a(255,215,0,0.07">
+      <div class="sealed-card-body">
         <div>
-          <div class="a(255,2upper">Far(ory Sumn;
-</div>
-          <p class="ue', sans-">S15,let &3re; Violet ·nSu.07)g Spm;
-s</p>
-          <h3 class="0.72rem;
-  ">Su.07)g Spm;
-s Booster*Burati</h3>
-          <div class="a(255,21 0.08em">
-            <
-  p>6 Px 2s</#  p>
+          <div class="sealed-badge">Factory Sealed</div>
+          <p class="sealed-set">Scarlet &amp; Violet · Surging Sparks</p>
+          <h3 class="sealed-name">Surging Sparks Booster Bundle</h3>
+          <div class="sealed-contents">
+            <span>6 Packs</span>
           </div>
         </div>
-        <div class="a(255,2family">
-          <
-  paclass=".12em;
-  tex">$44.17</#  p>
-          <ax; margin: 0; p 0 ta  amot {
-rm: d, *:" t0.0?fam_blank" class="und:
-    r">*M�� *Buy →</a>
+        <div class="sealed-footer">
+          <span class="sealed-price">$44.17</span>
+          <a href="https://instagram.com/pokedolla" target="_blank" class="sealed-cta">DM to Buy →</a>
         </div>
       </div>
     </div>
 
-    <!-- Perf,0,0Or(-- Booster*Burati -->
-    <div class="lumn;
-  jus">
-      <div class=".07) 0%, tran" #1A1A="px 24px rgba(0,0,0,0.6));
-  te;
-  borde#00c97a: v006b3c);"></div>
-      <div class="lumn;
-  jus-bet" #1A1A="px 24px rgba(0,0,0,0.6));
-  16tion: v000e07: v00aa0dd-">
-        <een;srcrgin: 0; pprodu{ -beages.tcgp 50% ot {
-amilin/400x400/672396.jpt" alfamPerf,0,0Or(-- Booster*Burati"─�i//folazy">
+    <!-- Perfect Order Booster Bundle -->
+    <div class="sealed-card">
+      <div class="sealed-stripe" style="background: linear-gradient(to bottom, #00c97a, #006b3c);"></div>
+      <div class="sealed-card-img" style="background: linear-gradient(160deg, #000e07, #001a0d);">
+        <img src="https://product-images.tcgplayer.com/fit-in/400x400/672396.jpg" alt="Perfect Order Booster Bundle" loading="lazy">
       </div>
-      <div class="a(255,215,0,0.07">
+      <div class="sealed-card-body">
         <div>
-          <div class="a(255,2upper">Far(ory Sumn;
-</div>
-          <p class="ue', sans-">S15,let &3re; Violet ·nPerf,0,0Or(--</p>
-          <h3 class="0.72rem;
-  ">Perf,0,0Or(-- Booster*Burati</h3>
-          <div class="a(255,21 0.08em">
-            <
-  p>6 Px 2s</#  p>
+          <div class="sealed-badge">Factory Sealed</div>
+          <p class="sealed-set">Scarlet &amp; Violet · Perfect Order</p>
+          <h3 class="sealed-name">Perfect Order Booster Bundle</h3>
+          <div class="sealed-contents">
+            <span>6 Packs</span>
           </div>
         </div>
-        <div class="a(255,2family">
-          <
-  paclass=".12em;
-  tex">$40.54</#  p>
-          <ax; margin: 0; p 0 ta  amot {
-rm: d, *:" t0.0?fam_blank" class="und:
-    r">*M�� *Buy →</a>
+        <div class="sealed-footer">
+          <span class="sealed-price">$40.54</span>
+          <a href="https://instagram.com/pokedolla" target="_blank" class="sealed-cta">DM to Buy →</a>
         </div>
       </div>
     </div>
 
-    <!-- Perf,0,0Or(-- 3-Px 2 Blister*[Chikorita] -->
-    <div class="lumn;
-  jus">
-      <div class=".07) 0%, tran" #1A1A="px 24px rgba(0,0,0,0.6));
-  te;
-  borde#66bb6a,x 2e7d32);"></div>
-      <div class="lumn;
-  jus-bet" #1A1A="px 24px rgba(0,0,0,0.6));
-  16tion: v020a02: v050f05d-">
-        <een;srcrgin: 0; pprodu{ -beages.tcgp 50% ot {
-amilin/400x400/672393.jpt" alfamPerf,0,0Or(-- 3-Px 2 Blister*Chikorita"─�i//folazy">
+    <!-- Perfect Order 3-Pack Blister [Chikorita] -->
+    <div class="sealed-card">
+      <div class="sealed-stripe" style="background: linear-gradient(to bottom, #66bb6a, #2e7d32);"></div>
+      <div class="sealed-card-img" style="background: linear-gradient(160deg, #020a02, #050f05);">
+        <img src="https://product-images.tcgplayer.com/fit-in/400x400/672393.jpg" alt="Perfect Order 3-Pack Blister Chikorita" loading="lazy">
       </div>
-      <div class="a(255,215,0,0.07">
+      <div class="sealed-card-body">
         <div>
-          <div class="a(255,2upper">Far(ory Sumn;
-</div>
-          <p class="ue', sans-">S15,let &3re; Violet ·nPerf,0,0Or(--</p>
-          <h3 class="0.72rem;
-  ">Perf,0,0Or(-- 3-Px 2 Blister</h3>
-          <div class="a(255,21 0.08em">
-            <
-  p>3 Px 2s</#  p><
-  p>Chikorita Promo</#  p>
+          <div class="sealed-badge">Factory Sealed</div>
+          <p class="sealed-set">Scarlet &amp; Violet · Perfect Order</p>
+          <h3 class="sealed-name">Perfect Order 3-Pack Blister</h3>
+          <div class="sealed-contents">
+            <span>3 Packs</span><span>Chikorita Promo</span>
           </div>
         </div>
-        <div class="a(255,2family">
-          <
-  paclass=".12em;
-  tex">$20.49</#  p>
-          <ax; margin: 0; p 0 ta  amot {
-rm: d, *:" t0.0?fam_blank" class="und:
-    r">*M�� *Buy →</a>
+        <div class="sealed-footer">
+          <span class="sealed-price">$20.49</span>
+          <a href="https://instagram.com/pokedolla" target="_blank" class="sealed-cta">DM to Buy →</a>
         </div>
       </div>
     </div>
 
   </div>
-</eue', s>
+</section>
 </div>
 
-<!-- justify-co3);
-  border: 0.-->
-<div #1A1A="px 24px rgbaap: 1rem;
-}
-. var(--gold);
-  letter-spacing: 0.08em;
-  d7);y: block;
-  margin-bottom: 2.5rem;
-  text-deco7d-">
-  <  marginid="solid" #1A1A=" solid rgbe {
-  f">
-    <div class="solid rgba">
+<!-- ─── ABOUT ─── -->
+<div style="background: var(--dark2); border-top: 0.5px solid rgba(255,215,0,0.07); border-bottom: 0.5px solid rgba(255,215,0,0.07);">
+  <section id="about" style="max-width:1300px;">
+    <div class="about-wrap">
       <div>
-        <p class="eue', sans-ser: tran">Who We A: </p>
-        <h2 class="eue', saight: elay-1 �── ANIMAT">C,
-var(ors.<br>Fo��Co
-var(ors.</h2>
-        <p class="eue', sa flexelay-1 �── ANIMA2">yle>
-*, *: is  nsfo Diego2ups;
- Pter { bove;
- shad run by  nre-1 a,
-var(o��who knows�what maon ls befo1 0d;
-}
-.,  trhghticity,�and fair   texs. No fluff,rem;
-crhgove;
-s.</p>
-        <p class="eue', sa flexelay-1 �── ANIMA3">F, *
- 6usplayI0 ta  am�<ax; margin: 0; p 0 ta  amot {
-rm: d, *:" t0.0?fam_blank" #1A1A=".6))px0,0.15em;
-  t  gap: 1.5rem;
-xt-tr">@rm: d, *:</a>�� *see etrry ve;
- we6
-  l, 
-  bo,�and sell innre-1 time.</p>
-        <div class="r-bottom: 0elay-1 �── ANIMA4">
-          <div class="a, sans-s">
-            <
-  p class="a, sanus">500+</#  p>
-            <
-  p class="a, sans-se">C-siz r-ra</#  p>
+        <p class="section-label reveal">Who We Are</p>
+        <h2 class="section-title reveal reveal-delay-1">Collectors.<br>For Collectors.</h2>
+        <p class="section-desc reveal reveal-delay-2">PokéDolla is a San Diego-based Pokémon card shop run by a real collector who knows what matters — condition, authenticity, and fair prices. No fluff, just the cards.</p>
+        <p class="section-desc reveal reveal-delay-3">Follow us on Instagram <a href="https://instagram.com/pokedolla" target="_blank" style="color:var(--gold);text-decoration:none;">@pokedolla</a> to see every card we pull, grade, and sell in real time.</p>
+        <div class="about-stat reveal reveal-delay-4">
+          <div class="stat-item">
+            <span class="stat-num">500+</span>
+            <span class="stat-label">Cards Sold</span>
           </div>
-          <div class="a, sans-s">
-            <
-  p class="a, sanus">at(a</#  p>
-            <
-  p class="a, sans-se">Atrhghtic did</#  p>
+          <div class="stat-item">
+            <span class="stat-num">100%</span>
+            <span class="stat-label">Authenticated</span>
           </div>
-          <div class="a, sans-s">
-            <
-  p class="a, sanus">PSA</#  p>
-            <
-  p class="a, sans-se">G  bodox-sizin#  p>
+          <div class="stat-item">
+            <span class="stat-num">PSA</span>
+            <span class="stat-label">Graded Cards</span>
           </div>
         </div>
       </div>
-      <div class="8rem;
-  positelay-1 �── ANIMA2">
-        <een;class="8rem;
-  posi-bet" #rcrgin: 0; praw.githubusert: contot {
-yleeAPI/# rites/master/# rites/rm: { b/orhgr/offic));
-erflow:/130.pnt" alfamGya  bos">
+      <div class="about-visual reveal reveal-delay-2">
+        <img class="about-visual-img" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/130.png" alt="Gyarados">
       </div>
     </div>
-  </eue', s>
+  </section>
 </div>
 
-<!-- justify-coolid rgba(255,215,0,-->
-<div class=");
-}
-.ig-h">
-  <p class="eue', sans-ser: tran" #1A1A="2em;
-  tm;
-  b,0.07);
-}
-.sea-top: 0">F, *
- 6rhgoCo
-var(, s</p>
-  <h2 class="eue', saight: elay-1 �── ANIMAT" #1A1A="nsform: uppecase;
-  color var(--gold.7; }
-/* Aclamp(d rg,5vw,4n: co">Stay innrhgoloop</h2>
-  <ax; margin: 0; p 0 ta  amot {
-rm: d, *:" t0.0?fam_blank" class=" none;
-  telay-1 �── ANIMA2">@rm: d, *:</a>
-  <div class=");
-215,">
-    <div class="ale(1.1)elay-1 �── ANIMAT">
-      <een;srcrgin: 0; praw.githubusert: contot {
-yleeAPI/# rites/master/# rites/rm: { b/orhgr/offic));
-erflow:/6.pnt" alfamCharize;
-">
-      <div class=" display: ">View Ptst</div>
+<!-- ─── INSTAGRAM ─── -->
+<div class="ig-section">
+  <p class="section-label reveal" style="display:block;margin-bottom:0.5rem;">Follow the Collection</p>
+  <h2 class="section-title reveal reveal-delay-1" style="font-family:'Bebas Neue',sans-serif;font-size:clamp(2rem,5vw,4rem);">Stay in the loop</h2>
+  <a href="https://instagram.com/pokedolla" target="_blank" class="ig-handle reveal reveal-delay-2">@pokedolla</a>
+  <div class="ig-grid">
+    <div class="ig-post reveal reveal-delay-1">
+      <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/6.png" alt="Charizard">
+      <div class="ig-overlay">View Post</div>
     </div>
-    <div class="ale(1.1)elay-1 �── ANIMA2">
-      <een;srcrgin: 0; praw.githubusert: contot {
-yleeAPI/# rites/master/# rites/rm: { b/orhgr/offic));
-erflow:/249.pnt" alfamLugia">
-      <div class=" display: ">View Ptst</div>
+    <div class="ig-post reveal reveal-delay-2">
+      <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/249.png" alt="Lugia">
+      <div class="ig-overlay">View Post</div>
     </div>
-    <div class="ale(1.1)elay-1 �── ANIMA3">
-      <een;srcrgin: 0; praw.githubusert: contot {
-yleeAPI/# rites/master/# rites/rm: { b/orhgr/offic));
-erflow:/384.pnt" alfamRayquaza">
-      <div class=" display: ">View Ptst</div>
+    <div class="ig-post reveal reveal-delay-3">
+      <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/384.png" alt="Rayquaza">
+      <div class="ig-overlay">View Post</div>
     </div>
-    <div class="ale(1.1)elay-1 �── ANIMA4">
-      <een;srcrgin: 0; praw.githubusert: contot {
-yleeAPI/# rites/master/# rites/rm: { b/orhgr/offic));
-erflow:/133.pnt" alfamE─e">
-      <div class=" display: ">View Ptst</div>
+    <div class="ig-post reveal reveal-delay-4">
+      <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/133.png" alt="Eevee">
+      <div class="ig-overlay">View Post</div>
     </div>
   </div>
-  <ax; margin: 0; p 0 ta  amot {
-rm: d, *:" t0.0?fam_blank" class="eX(-ding: 0r: tran">F, *
- 6layI0 ta  am</a>
+  <a href="https://instagram.com/pokedolla" target="_blank" class="btn-primary reveal">Follow on Instagram</a>
 </div>
 
-<!-- justify-coap: 1.25rem; }
-.fo-->
-<  marginid="ield { ">
-  <div class="1eld { displ">
+<!-- ─── CONTACT ─── -->
+<section id="contact">
+  <div class="contact-wrap">
     <div>
-      <p class="eue', sans-ser: tran">Ge5rem Touch</p>
-      <h2 class="eue', saight: elay-1 �── ANIMAT">Look7)g 
-/*ea s, tific ve;
-?</h2>
-      <p class="eue', sa flexelay-1 �── ANIMA2">Send us  nmessage�and we'll let you know if we6have it /*ea p source it 
-/*eyou.</p>
-      <div class="1eld { d flexelay-1 �── ANIMA3">
-        <div class="bserif;
-  ">
-          <ns-se>Your Nam </ns-se>
-          <cal;  typA="t  g" ;
- ceh-ragr="Ash Ketchus">
+      <p class="section-label reveal">Get in Touch</p>
+      <h2 class="section-title reveal reveal-delay-1">Looking for a specific card?</h2>
+      <p class="section-desc reveal reveal-delay-2">Send us a message and we'll let you know if we have it or can source it for you.</p>
+      <div class="contact-form reveal reveal-delay-3">
+        <div class="form-field">
+          <label>Your Name</label>
+          <input type="text" placeholder="Ash Ketchum">
         </div>
-        <div class="bserif;
-  ">
-          <ns-se>Email</ns-se>
-          <cal;  typA="email" ;
- ceh-ragr="ash@pae on .town">
+        <div class="form-field">
+          <label>Email</label>
+          <input type="email" placeholder="ash@palette.town">
         </div>
-        <div class="bserif;
-  ">
-          <ns-se>
-  ovYou'jecLook7)g Fo�</ns-se>
-          <: var(>
-            <oparginvalue="">Se5,0,0a Pter { b</opargi>
-            <opargi>Charize;
-</opargi>
-            <opargi>Pikachu</opargi>
-            <opargi>Blastoi;
-</opargi>
-            <opargi>Venusaur</opargi>
-            <opargi>Mewflo</opargi>
-            <opargi>Lugia</opargi>
-            <opargi>Rayquaza</opargi>
-            <opargi>Umbre,n</opargi>
-            <opargi>Orhgr</opargi>
-          </euvar(>
+        <div class="form-field">
+          <label>Card You're Looking For</label>
+          <select>
+            <option value="">Select a Pokémon</option>
+            <option>Charizard</option>
+            <option>Pikachu</option>
+            <option>Blastoise</option>
+            <option>Venusaur</option>
+            <option>Mewtwo</option>
+            <option>Lugia</option>
+            <option>Rayquaza</option>
+            <option>Umbreon</option>
+            <option>Other</option>
+          </select>
         </div>
-        <div class="bserif;
-  ">
-          <ns-se>Message</ns-se>
-          <ont-weigh;
- ceh-ragr="Tell us�what you'jeclook7)g 
-/*ebefoset, 
-  bo,�bud0?f..."></ont-weig>
+        <div class="form-field">
+          <label>Message</label>
+          <textarea placeholder="Tell us what you're looking for — set, grade, budget..."></textarea>
         </div>
-        <bueg,n class="b.5rem 0;
- "6laclick="n;ert('Messageosent! We\'ll DM you layI0 ta  am�@rm: d, *: 🎴')">Send Message</bueg,n>
+        <button class="form-submit" onclick="alert('Message sent! We\'ll DM you on Instagram @pokedolla 🎴')">Send Message</button>
       </div>
     </div>
-    <div class="1eld { d 0.2eelay-1 �── ANIMA2">
-      <div class="1eld { d s-s">
-        <p class="prem; color: var(-">I0 ta  am</p>
-        <p class="prem; color: van"><ax; margin: 0; p 0 ta  amot {
-rm: d, *:" t0.0?fam_blank">@rm: d, *:</a></p>
+    <div class="contact-info reveal reveal-delay-2">
+      <div class="contact-item">
+        <p class="contact-item-label">Instagram</p>
+        <p class="contact-item-val"><a href="https://instagram.com/pokedolla" target="_blank">@pokedolla</a></p>
       </div>
-      <div class="peld { d s-s">
-        <p class="prem; color: var(-">Loca(, s</p>
-        <p class="prem; color: van">sfo Diego, CA</p>
+      <div class="contact-item">
+        <p class="contact-item-label">Location</p>
+        <p class="contact-item-val">San Diego, CA</p>
       </div>
-      <div class="peld { d s-s">
-        <p class="prem; color: var(-">Response Time</p>
-        <p class="prem; color: van">Uposily withem 24hrs via DM</p>
+      <div class="contact-item">
+        <p class="contact-item-label">Response Time</p>
+        <p class="contact-item-val">Usually within 24hrs via DM</p>
       </div>
-      <div class="peld { d s-s">
-        <p class="prem; color: var(-">Payment</p>
-        <p class="prem; color: van">PayP-1 · Venmo ·nCash App</p>
+      <div class="contact-item">
+        <p class="contact-item-label">Payment</p>
+        <p class="contact-item-val">PayPal · Venmo · Cash App</p>
       </div>
     </div>
   </div>
-</eue', s>
+</section>
 
-<!-- justify-cotent: space-betwe-->
-<family>
-  <   p class=": color 0.2"tyle>
-<
-  p>*, *:</#  p></#  p>
-  <p>© 2026 yle>
-*, *: ·nsfo Diego, CA</p>
-  <ax; margin: 0; p 0 ta  amot {
-rm: d, *:" t0.0?fam_blank">@rm: d, *:</a>
-</family>
+<!-- ─── FOOTER ─── -->
+<footer>
+  <span class="footer-logo">Poké<span>Dolla</span></span>
+  <p>© 2026 PokéDolla · San Diego, CA</p>
+  <a href="https://instagram.com/pokedolla" target="_blank">@pokedolla</a>
+</footer>
 
-< crip(>
-on: colum CURSO space-b
-  tpre.1)transf = document.0?fElementById('transf');
-let mx = 0,�my = 0,�cx = 0,�cy = 0;
-document.addEightListener('mousemfy-', e => { mx = e.clightX;�my = e.clightY; });
-(funmarginx-enCransf(n:t-ficx += (mx -icx) *t-tra,0,0.y += (my -icy) *t-tra,0,0.ransf.#1A1A.ba(25=icx + 'px',0,0.ransf.#1A1A.top5=icy + 'px',0,0requestA-end; gaFid-t(x-enCransfing:)();
-document.querySe5,0,orAll('a,�bueg,n, fie;
-,ontent: space,onbackgro0.78, 
-.contac') 1.5Each(ser=> {0,0el.addEightListener('mouseily: ', (n:=> .ransf.classList.add('big'rem;
- el.addEightListener('mouseleay-', (n:=> .ransf.classList.remfy-('big'rem;});
+<script>
+/* ── CURSOR ── */
+const cursor = document.getElementById('cursor');
+let mx = 0, my = 0, cx = 0, cy = 0;
+document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; });
+(function animCursor() {
+  cx += (mx - cx) * 0.18;
+  cy += (my - cy) * 0.18;
+  cursor.style.left = cx + 'px';
+  cursor.style.top = cy + 'px';
+  requestAnimationFrame(animCursor);
+})();
+document.querySelectorAll('a, button, .card, .sealed-card, .filter-pill, .ig-post').forEach(el => {
+  el.addEventListener('mouseenter', () => cursor.classList.add('big'));
+  el.addEventListener('mouseleave', () => cursor.classList.remove('big'));
+});
 
-on: colum ntent: center
-  twindow.addEightListener('���', (n:=> {s    tTimeout((n:=> {s    document.0?fElementById('��─�') classList.add('n: tra'em;
- }, 1400);;});
+/* ── LOADER ── */
+window.addEventListener('load', () => {
+  setTimeout(() => {
+    document.getElementById('loader').classList.add('hidden');
+  }, 1400);
+});
 
-on: colum nd: : transpace-b
-  tpre.1) upp= document.0?fElementById('m scm;
-v'em;window.addEightListener('ration', (n:=> {s  ;
-v classList.toggle('ratione�', window.rationY > 60);;},n-botsslumflexue });
+/* ── NAV SCROLL ── */
+const nav = document.getElementById('main-nav');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 60);
+}, { passive: true });
 
-on: colum em;
- PARTICLESspace-b
-  tpre.1)tanv;
- = document.0?fElementById('city: 0;
-'em;pre.1)ttx = tanv;
-.0?fCeldnt-('2d');
-let W, H, city: 0;
- = [];
-funmargin 600;
-(n:t-fiW = tanv;
-.id rg = tanv;
-.-stat Element.off  tWd rgm;
- H = tanv;
-.65rem; = tanv;
-.-stat Element.off  tH5rem;n: c 600;
-(nm;window.addEightListener(' 600;
-',  600;
-);
+/* ── HERO PARTICLES ── */
+const canvas = document.getElementById('particles');
+const ctx = canvas.getContext('2d');
+let W, H, particles = [];
+function resize() {
+  W = canvas.width = canvas.parentElement.offsetWidth;
+  H = canvas.height = canvas.parentElement.offsetHeight;
+}
+resize();
+window.addEventListener('resize', resize);
 
-funmargin#  wnPity: 0;(n:t-fireturn {s    x: Math.random() *tW,s    y: H + 10,s    
-/* AcMath.random() *t2 + 0.5,s    
-peedAcMath.random() *t0.6 + 0.3,s    
-nsition-d,s    maxOnsition-Math.random() *t0.7 + 0.2,s    lifen-d,s    maxLifen-Math.random() *t200 + 12d,s  }n: c
-/*e(let i = 0; i < 30; i++)ct-fit: .1)p5=i#  wnPity: 0;(nont- .y = Math.random() *tHont- .life = Math.floor(Math.random() *tp.maxLife-serif;ty: 0;
-.push(ping: (funmarginx-enPity: 0;s(n:t-fictx clearR,0,(0,�0,�W, H-serif;ty: 0;
-.1.5Each((p, in:=> {s     .life++;s     .y -=  .
-peed;s    t: .1)prog 60
- =  .life /tp.maxLife;s     .rd-set {=)prog 60
- < 0.2 ? (prog 60
- / 0.2) *tp.maxOnsitio
-      :)prog 60
- >05em ? ((1 -iprog 60
-) / 0.2) *tp.maxOnsitio
-      :)p.maxOnsitio;s    ttx beginPith(nont-  ttx arc(p.x,  .y,  .
-/* ,�0,�Math.PI *t2nont-  ttx rectS1A1A{=)`.5rem;
-  text-d${ .rd-set })`ont-  ttx rect(nont-  if (p.life >=tp.maxLife-if;ty: 0;
-[i]5=i#  wnPity: 0;(nont-}),0,0requestA-end; gaFid-t(x-enPity: 0;sing:)();
+function spawnParticle() {
+  return {
+    x: Math.random() * W,
+    y: H + 10,
+    size: Math.random() * 2 + 0.5,
+    speed: Math.random() * 0.6 + 0.3,
+    opacity: 0,
+    maxOpacity: Math.random() * 0.7 + 0.2,
+    life: 0,
+    maxLife: Math.random() * 200 + 120,
+  };
+}
+for (let i = 0; i < 30; i++) {
+  const p = spawnParticle();
+  p.y = Math.random() * H;
+  p.life = Math.floor(Math.random() * p.maxLife);
+  particles.push(p);
+}
+(function animParticles() {
+  ctx.clearRect(0, 0, W, H);
+  particles.forEach((p, i) => {
+    p.life++;
+    p.y -= p.speed;
+    const progress = p.life / p.maxLife;
+    p.opacity = progress < 0.2 ? (progress / 0.2) * p.maxOpacity
+      : progress > 0.8 ? ((1 - progress) / 0.2) * p.maxOpacity
+      : p.maxOpacity;
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+    ctx.fillStyle = `rgba(255,215,0,${p.opacity})`;
+    ctx.fill();
+    if (p.life >= p.maxLife) particles[i] = spawnParticle();
+  });
+  requestAnimationFrame(animParticles);
+})();
 
-on: colum eOLOGRAPHIC CARD EFFE.25rem; }
-  tdocument.querySe5,0,orAll('.shineve;
-') 1.5Each(ve;
- => {s  t: .1)shin = tard.querySe5,0,or('.shine 50% 'footer  .1)rle a = tard.querySe5,0,or('.rle at 50% 'foooterard.addEightListener('mousemfy-', e => {s    t: .1)d te = tard.0?fBx rg7)gClightR,0,();s    t: .1)x = (e.clightX -id te.ba(2) / d te.wd rgm;
-   t: .1)y = (e.clightY -id te.top) / d te.h5rem;n:    t: .1)dotX = (y -ir;
-  *t-ra,0,0  t: .1)dotY = (x -ir;
-  *tra,0,0  t: .1)hue = Math.px rg(x * 300foooteterard.#1A1A.tx;
-  flex=)`perspecolum(7{
-  )id {
-  X(${dotX}lay:id {
-  Y(${dotY}lay:i 0.5px so4)`ont-  tard.#1A1A.boxSteY(-3=)`
-      ${-dotY *t2}px ${dotX *tr.5} align-items: center;
-  
-      m;
-  y-content: center;
-  12)
-    `ont-  tard.#1A1A.boblocCansfo= ';
-  flex-shrink: 0;'oooteteshin.#1A1A.rd-set {=)'1';oteteshin.#1A1A. 8px 24px r=)`
-      (0,0,0,0.6));
-  
-        ${110 + x * 40}lay,
-        about-stat {15%,
-        hsla(${hue}peat(a, 65%, 0.2) 30%,
-        hsla(${hue + 80}peat(a, 65%, 0.2) 45%,
-        hsla(${hue + 160}peat(a, 65%, 0.2) 60%,
-        hsla(${hue + 240}peat(a, 65%, 0.2) 75%,
-        about-stat {85%
+/* ── HOLOGRAPHIC CARD EFFECT ── */
+document.querySelectorAll('.holo-card').forEach(card => {
+  const holo = card.querySelector('.holo-layer');
+  const shine = card.querySelector('.shine-layer');
+
+  card.addEventListener('mousemove', e => {
+    const rect = card.getBoundingClientRect();
+    const x = (e.clientX - rect.left) / rect.width;
+    const y = (e.clientY - rect.top) / rect.height;
+    const rotX = (y - 0.5) * -18;
+    const rotY = (x - 0.5) * 18;
+    const hue = Math.round(x * 300);
+
+    card.style.transform = `perspective(700px) rotateX(${rotX}deg) rotateY(${rotY}deg) scale(1.04)`;
+    card.style.boxShadow = `
+      ${-rotY * 2}px ${rotX * 1.5}px 40px rgba(0,0,0,0.5),
+      0 0 30px rgba(255,215,0,0.12)
+    `;
+    card.style.borderColor = 'rgba(255,215,0,0.5)';
+
+    holo.style.opacity = '1';
+    holo.style.background = `
+      linear-gradient(
+        ${110 + x * 40}deg,
+        transparent 15%,
+        hsla(${hue}, 100%, 65%, 0.2) 30%,
+        hsla(${hue + 80}, 100%, 65%, 0.2) 45%,
+        hsla(${hue + 160}, 100%, 65%, 0.2) 60%,
+        hsla(${hue + 240}, 100%, 65%, 0.2) 75%,
+        transparent 85%
       )
-    `ons    
-le a.#1A1A.rd-set {=)'1';otete
-le a.#1A1A. 8px 24px r=)`.25));
-  animaticir 0;4at ${x*at(}% ${y*at(}%, 0.7rem;
-  letter-sp18e;
-}
-.about-stat {55%)`ont-}foooterard.addEightListener('mouseleay-', (n:=> {oteterard.#1A1A.tx;
-  flex=)''ont-  tard.#1A1A.boxSteY(-3=)''ont-  tard.#1A1A.boblocCansfo= '';oteteshin.#1A1A.rd-set {=)'0';otete
-le a.#1A1A.rd-set {=)'0';ote});;});
+    `;
 
-on: colum FILt: sPILLS5rem; }
-  tdocument.querySe5,0,orAll('.backgro0.78') 1.5Each(0.78r=> {ote0.78.addEightListener('click', (n:=> {otetedocument.querySe5,0,orAll('.backgro0.78') 1.5Each(0:=> p.classList.remfy-('-colum'rem;
- te0.78.classList.add('-colum'r,0,0  t: .1)backgr{=)p.78.
-  l  t.backgr;otetedocument.querySe5,0,orAll('.15,0,0.12) fie;
-') 1.5Each(ve;
- => {s  t-  if (backgr{===)'a78') {s  t-    tard.#1A1A.2em;
-  o= '';otetete} ellumns: t-    tard.#1A1A.2em;
-  o= tard.
-  l  t.c digory{===)backgr{? '' :)'xt-t';otetete}otete});ote});;});
+    shine.style.opacity = '1';
+    shine.style.background = `radial-gradient(circle at ${x*100}% ${y*100}%, rgba(255,255,255,0.18) 0%, transparent 55%)`;
+  });
 
-on: colum : translateY(0);
-}
-.
-  tpre.1)�─�Observgr{=)new Ily: eue', sObservgr((entriesn:=> {oteentries 1.5Each(sntry => {s  t-if (sntry.isIly: eue',ng) {s  t-  sntry.t0.0?f.classList.add('s; }
-.r'r,0,0   )�─�Observgr.unobservg(sntry.t0.0?fr,0,0  }ote});;},n-bth 60h-ra */
-.s-}fooodocument.querySe5,0,orAll('.�─�') 1.5Each(ser=> �─�Observgr.observg(sl));
+  card.addEventListener('mouseleave', () => {
+    card.style.transform = '';
+    card.style.boxShadow = '';
+    card.style.borderColor = '';
+    holo.style.opacity = '0';
+    shine.style.opacity = '0';
+  });
+});
 
-on: colum CARD lateY(0( ta gered)space-b
-  tpre.1)tardObservgr{=)new Ily: eue', sObservgr((entriesn:=> {oteentries 1.5Each((sntry, in:=> {s    if (sntry.isIly: eue',ng) {s  t-    tTimeout((n:=> {s    t-  sntry.t0.0?f.#1A1A.rd-set {=)'1';otetet-  sntry.t0.0?f.#1A1A.tx;
-  flex=)'ax(340px, 1fr';otetete}, i * 80r,0,0   )tardObservgr.unobservg(sntry.t0.0?fr,0,0  }ote});;},n-bth 60h-ra */
-.-}fooodocument.querySe5,0,orAll('.ie;
-,ontent: space') 1.5Each(ve;
- => {s  tard.#1A1A.rd-set {=)'0';oterard.#1A1A.tx;
-  flex=)'reveal-delay-2 {';oterard.#1A1A.tx;
- ;
-}
-.x=)'rd-set {
- 6.reveal-delay-3 { tr6.reveal-8);
-  transform: translateY(-3px);';oterardObservgr.observg(rard);;});
-</ crip(>
-</0.07>
+/* ── FILTER PILLS ── */
+document.querySelectorAll('.filter-pill').forEach(pill => {
+  pill.addEventListener('click', () => {
+    document.querySelectorAll('.filter-pill').forEach(p => p.classList.remove('active'));
+    pill.classList.add('active');
+    const filter = pill.dataset.filter;
+    document.querySelectorAll('.cards-grid .card').forEach(card => {
+      if (filter === 'all') {
+        card.style.display = '';
+      } else {
+        card.style.display = card.dataset.category === filter ? '' : 'none';
+      }
+    });
+  });
+});
+
+/* ── SCROLL REVEAL ── */
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+      revealObserver.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.12 });
+
+document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+/* ── CARD REVEAL (staggered) ── */
+const cardObserver = new IntersectionObserver((entries) => {
+  entries.forEach((entry, i) => {
+    if (entry.isIntersecting) {
+      setTimeout(() => {
+        entry.target.style.opacity = '1';
+        entry.target.style.transform = 'translateY(0)';
+      }, i * 80);
+      cardObserver.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.card, .sealed-card').forEach(card => {
+  card.style.opacity = '0';
+  card.style.transform = 'translateY(30px)';
+  card.style.transition = 'opacity 0.6s ease, transform 0.6s ease, border-color 0.3s, box-shadow 0.3s';
+  cardObserver.observe(card);
+});
+</script>
+</body>
 </html>
